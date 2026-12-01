@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RIZAL · Complete Finals Reviewer | Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* Core palette (shared across all guides); --maroon is the History/civics accent for RIZAL */
+:root{--bg:#0B1426;--bgd:#080E1A;--bgc:#111D33;--bgr:#162038;--blue:#3B82F6;--bluedim:#1D4ED8;--amber:#F59E0B;--green:#10B981;--red:#EF4444;--maroon:#B91C3C;--t1:#E2E8F0;--t2:#94A3B8;--t3:#64748B;--bdr:rgba(59,130,246,.15);--sw:285px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;font-size:15px}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bgd)}::-webkit-scrollbar-thumb{background:var(--bluedim);border-radius:3px}
+/* Sidebar */
+.sidebar{position:fixed;top:0;left:0;width:var(--sw);height:100vh;background:var(--bgc);border-right:1px solid var(--bdr);overflow-y:auto;z-index:100}
+.sbh{padding:20px 17px 13px;border-bottom:1px solid var(--bdr);background:var(--bgd)}
+.sbb{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:2px;margin-bottom:4px}
+.sbt{font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:700;line-height:1.3}
+.sbs{font-size:11px;color:var(--t3);margin-top:3px}
+ul.nvl{padding:9px 0;list-style:none}
+.nvs{padding:9px 17px 3px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3)}
+.nvi a{display:flex;align-items:center;gap:8px;padding:7px 17px;text-decoration:none;color:var(--t2);font-size:13px;transition:all .2s;border-left:3px solid transparent}
+.nvi a:hover{color:var(--t1);background:rgba(59,130,246,.08);border-left-color:var(--blue)}
+.nn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);min-width:20px}
+/* Hero */
+.main{margin-left:var(--sw)}
+.hero{background:linear-gradient(135deg,var(--bgd),var(--bg),var(--bgc));border-bottom:1px solid var(--bdr);padding:52px 52px 42px;position:relative;overflow:hidden}
+.hero::before{content:'01001000';position:absolute;top:-10px;right:15px;font-family:'JetBrains Mono',monospace;font-size:115px;font-weight:900;color:rgba(59,130,246,.04);letter-spacing:-5px;user-select:none;line-height:1}
+.he{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:3px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.he::before{content:'';width:24px;height:1px;background:var(--blue)}
+.ht{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;line-height:1.05;margin-bottom:5px;background:linear-gradient(90deg,#E2E8F0,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hs{font-size:18px;color:var(--t2);margin-bottom:19px}
+.hm{display:flex;gap:10px;flex-wrap:wrap}
+.mp{background:var(--bgr);border:1px solid var(--bdr);padding:5px 12px;border-radius:20px;font-size:11px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.mp span{color:var(--amber)}
+/* Chapters */
+.chapter{padding:44px 52px;border-bottom:1px solid var(--bdr);max-width:970px}
+.cn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:3px;margin-bottom:6px}
+.ct{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-bottom:10px;padding-bottom:13px;border-bottom:1px solid var(--bdr)}
+.ci{font-size:15px;color:var(--t2);line-height:1.85}
+h2{font-family:'Space Grotesk',sans-serif;font-size:19.5px;font-weight:600;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+h2::before{content:'';width:4px;height:19px;background:var(--blue);border-radius:2px;flex-shrink:0}
+p{color:var(--t2);margin-bottom:11px;line-height:1.82}
+p strong{color:var(--t1);font-weight:600}
+/* Callout boxes */
+.box{border-radius:8px;padding:13px 17px;margin:15px 0;display:flex;gap:11px;align-items:flex-start}
+.bico{font-size:17px;flex-shrink:0;margin-top:1px}
+.bbd{flex:1}
+.btt{font-weight:600;font-size:13px;margin-bottom:3px}
+.btx{font-size:13px;line-height:1.7;color:var(--t2);margin:0}
+.blue{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2)}.blue .btt{color:var(--blue)}
+.amber{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2)}.amber .btt{color:var(--amber)}
+.green{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2)}.green .btt{color:var(--green)}
+.red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}.red .btt{color:var(--red)}
+/* Tables and tags */
+.tw{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--bgr);color:var(--t1);font-weight:600;padding:10px 13px;text-align:left;border-bottom:2px solid var(--blue);font-size:12px}
+tbody tr{border-bottom:1px solid var(--bdr)}
+tbody tr:hover{background:rgba(59,130,246,.04)}
+tbody td{padding:9px 13px;color:var(--t2);vertical-align:top}
+tbody td:first-child{color:var(--t1);font-weight:500}
+.tag{display:inline-block;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.tb{background:rgba(59,130,246,.15);color:var(--blue)}.ta{background:rgba(245,158,11,.15);color:var(--amber)}.tg{background:rgba(16,185,129,.15);color:var(--green)}.tr2{background:rgba(239,68,68,.15);color:var(--red)}.tm{background:rgba(185,28,60,.2);color:#F0647F}
+/* Timeline */
+.tl{margin:15px 0}
+.tli{display:flex;gap:14px;margin-bottom:18px;position:relative}
+.tli::before{content:'';position:absolute;left:73px;top:30px;width:1px;height:calc(100% + 5px);background:var(--bdr)}
+.tli:last-child::before{display:none}
+.tlyr{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--amber);font-weight:700;min-width:58px;padding-top:12px;text-align:right}
+.tldot{width:9px;height:9px;background:var(--blue);border-radius:50%;border:2px solid var(--bg);flex-shrink:0;margin-top:14px}
+.tlc{background:var(--bgc);border:1px solid var(--bdr);border-radius:8px;padding:11px 15px;flex:1}
+.tlt{font-weight:600;color:var(--t1);font-size:13px;margin-bottom:3px}
+.tld{color:var(--t2);font-size:12.5px;line-height:1.65}
+/* 3-up profile cards */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:15px 0}
+.pcrd{background:var(--bgc);border:1px solid var(--bdr);border-radius:10px;padding:13px 15px}
+.pnm{font-weight:700;color:var(--t1);font-size:13px;margin-bottom:2px}
+.pdt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);margin-bottom:4px}
+.pttl{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:4px}
+.pdsc{font-size:12px;color:var(--t2);line-height:1.6}
+/* 2-up cards */
+.isg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.isc{background:var(--bgc);border:1px solid var(--bdr);border-radius:10px;padding:15px 17px;border-top:3px solid var(--blue)}
+.isc.a{border-top-color:var(--amber)}.isc.g{border-top-color:var(--green)}
+.ico{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:3px}
+.inm{font-weight:700;font-size:14px;color:var(--t1);margin-bottom:6px}
+.idc{font-size:12.5px;color:var(--t2);line-height:1.7}
+/* Pitfalls */
+.mlst{margin:11px 0}
+.mitem{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--bdr);align-items:flex-start}
+.mitem:last-child{border-bottom:none}
+.mnm{font-weight:700;color:var(--red);min-width:130px;font-size:13px}
+.mdc{font-size:13px;color:var(--t2);line-height:1.65}
+/* Law/citation callout */
+.law{background:var(--bgc);border:1px solid var(--bdr);border-left:4px solid var(--maroon);border-radius:8px;padding:15px 17px;margin:11px 0}
+.lra{font-family:'JetBrains Mono',monospace;font-size:11px;color:#F0647F;font-weight:700;margin-bottom:3px}
+.ltit{font-size:15px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.lyr{font-size:11px;color:var(--t3);margin-bottom:7px}
+.ldc{font-size:13px;color:var(--t2);line-height:1.75}
+ul{padding-left:17px;margin:8px 0}
+li{color:var(--t2);margin-bottom:4px;font-size:13px;line-height:1.75}
+li strong,td strong{color:var(--t1)}
+.footer{padding:34px 52px;background:var(--bgd);border-top:1px solid var(--bdr);text-align:center}
+.footer p{color:var(--t3);font-size:12px;margin:0;line-height:1.8}
+.footer strong{color:var(--blue)}
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.hero,.chapter{padding:28px 18px}.pg,.isg{grid-template-columns:1fr}.ht{font-size:34px}}
+
+/* Keyword highlight: words to memorize */
+mark.k{background:rgba(245,158,11,.18);color:#FCD34D;padding:1px 4px;border-radius:4px;font-weight:600}
+@media print{mark.k{background:#FDE68A;color:#000}}
+</style>
+</head>
+<body>
+<nav class="sidebar">
+<div class="sbh"><div class="sbb">RIZAL · QCU BSIT</div><div class="sbt">Life &amp; Works of Rizal</div><div class="sbs">Complete Finals Reviewer</div></div>
+<ul class="nvl">
+<li class="nvs">Introduction</li>
+<li class="nvi"><a href="#overview"><span class="nn">00</span>Overview &amp; Exam Map</a></li>
+<li class="nvs">Week 10</li>
+<li class="nvi"><a href="#ch1"><span class="nn">01</span>Annotation of Morga</a></li>
+<li class="nvi"><a href="#ch2"><span class="nn">02</span>Propaganda, Tripartite, Liga</a></li>
+<li class="nvs">Weeks 11–13</li>
+<li class="nvi"><a href="#ch3"><span class="nn">03</span>Noli Me Tangere</a></li>
+<li class="nvi"><a href="#ch4"><span class="nn">04</span>El Filibusterismo</a></li>
+<li class="nvi"><a href="#ch5"><span class="nn">05</span>Characters &amp; Meanings</a></li>
+<li class="nvs">Weeks 14–15</li>
+<li class="nvi"><a href="#ch6"><span class="nn">06</span>A Century Hence</a></li>
+<li class="nvi"><a href="#ch7"><span class="nn">07</span>Malolos, Indolence, Women</a></li>
+<li class="nvi"><a href="#ch8"><span class="nn">08</span>Rizal’s Philosophy</a></li>
+<li class="nvs">Weeks 16–17</li>
+<li class="nvi"><a href="#ch9"><span class="nn">09</span>Rizal &amp; Nationalism</a></li>
+<li class="nvi"><a href="#ch10"><span class="nn">10</span>Bayani &amp; Heroes</a></li>
+<li class="nvi"><a href="#ch11"><span class="nn">11</span>Mga Pambansang Simbolo</a></li>
+<li class="nvi"><a href="#ch12"><span class="nn">12</span>Knights of Rizal</a></li>
+<li class="nvs">More Topics</li>
+<li class="nvi"><a href="#ch13"><span class="nn">13</span>Burial &amp; Monument</a></li>
+<li class="nvi"><a href="#ch14"><span class="nn">14</span>Profiles, Governors, Dates</a></li>
+<li class="nvs">Review</li>
+<li class="nvi"><a href="#ch15"><span class="nn">15</span>Rapid Recall &amp; Traps</a></li>
+</ul></nav>
+<main class="main">
+<div class="hero">
+<div class="he">QCU Academic OS · 2026</div>
+<div class="ht">RIZAL</div>
+<div class="hs">Complete Finals Reviewer · Weeks 10–18</div>
+<div class="hm">
+<div class="mp">Course: <span>GE7 · Life, Works &amp; Writings of Rizal</span></div>
+<div class="mp">Coverage: <span>Weeks 10–18</span></div>
+<div class="mp">Type: <span>History / Civics</span></div>
+</div></div>
+<section class="chapter" id="overview">
+<div class="cn">CHAPTER 00</div><div class="ct">Overview &amp; Final Exam Map</div>
+<p class="ci">Complete Rizal reviewer for the finals, Weeks 10 to 18. Terms are given in both Filipino and English because quiz wording may follow either. <mark class="k">Highlighted words</mark> are the keywords to remember.</p>
+<div class="tw"><table>
+<thead><tr><th>Week / Source</th><th>Topic</th><th>Chapter</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>Week 10</td><td>Morga’s Sucesos; Propaganda; Tripartite View; La Solidaridad; La Liga Filipina</td><td>01–02</td><td><span class="tag tr2">High</span></td></tr>
+<tr><td>Weeks 11–13</td><td>Noli and El Fili: facts, covers, chapters, characters and what they represent, relevance, youth</td><td>03–05</td><td><span class="tag tr2">High</span></td></tr>
+<tr><td>Weeks 14–15</td><td>A Century Hence; Malolos letter; Indolence; women’s rights; Rizal’s philosophy</td><td>06–08</td><td><span class="tag tr2">High</span></td></tr>
+<tr><td>Weeks 16–17</td><td>Nationalism; Bayani and Kabayanihan; heroes; national symbols (kahulugan); Knights of Rizal</td><td>09–12</td><td><span class="tag tr2">High</span></td></tr>
+<tr><td>More topics</td><td>Rizal’s burial and monument; profiles; governors-general; dates</td><td>13–14</td><td><span class="tag ta">Medium</span></td></tr>
+<tr><td>Week 18</td><td>Final examination review</td><td>15</td><td><span class="tag tb">Review</span></td></tr>
+</tbody></table></div>
+<div class="box blue"><div class="bico">🔗</div><div class="bbd"><div class="btt">Big Picture</div><p class="btx">Rizal’s three major projects match the three periods of history: the <strong>Morga annotation</strong> recovers the <strong>past</strong>, <strong>Noli</strong> exposes the <strong>present</strong>, and <strong>El Fili</strong> warns of the <strong>future</strong>. <em>The Philippines, A Century Hence</em> then asks directly what that future will be, and the nationalism chapters show how Filipinos remember and honor him.</p></div></div>
+</section>
+<section class="chapter" id="ch1">
+<div class="cn">CHAPTER 01</div><div class="ct">Week 10 · Annotation of Morga’s <em>Sucesos de las Islas Filipinas</em></div>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Fact</th></tr></thead>
+<tbody>
+<tr><td>Original author</td><td>Dr. <mark class="k">Antonio de Morga</mark>, Spanish lawyer and high official in colonial Manila</td></tr>
+<tr><td>Original publication</td><td>1609, Mexico City; covers Spanish contact and rule from the early conquest to about 1603</td></tr>
+<tr><td>Rizal’s edition</td><td>Annotated in London (British Museum), published in <strong><mark class="k">Paris</mark>, 1890</strong>; prologue by <strong><mark class="k">Ferdinand Blumentritt</mark></strong>; dedicated “To the Filipinos”; some 639 annotations, nearly two per page</td></tr>
+<tr><td>Why Morga</td><td>A Spaniard’s own account, so Spaniards could not dismiss it; it described the islands at the time of contact</td></tr>
+<tr><td>Purpose</td><td>To rewrite Philippine history from a Filipino point of view: correct Spanish distortions, show the Filipino past, and awaken national consciousness</td></tr>
+</tbody></table></div>
+<div class="law"><div class="lra">THREE PROPOSITIONS</div><div class="ltit">What Rizal argued in his annotations</div><div class="ldc"><strong>1.</strong> Filipinos had their own culture and civilization before the Spaniards came (writing, laws, trade, arts, self-sufficiency).<br/><strong>2.</strong> Filipinos were decimated, demoralized, exploited, and ruined by Spanish colonization.<br/><strong>3.</strong> The Philippines of the 1880s was not necessarily better off than the Philippines of the past.</div></div>
+<div class="box blue"><div class="bico">🧭</div><div class="bbd"><div class="btt">Rizal’s three works, three periods</div><p class="btx"><strong>Morga annotation = past</strong> · <strong>Noli = present</strong> · <strong>El Fili = future.</strong> Rizal wrote that one must “open the book of the past” to judge the present and see the road ahead.</p></div></div>
+<h2>Spanish Delusions Rizal Countered</h2>
+<ul><li>That Filipinos were an inferior race.</li><li>That Filipinos were not ready for representation or reforms.</li><li>That denying equal rights could be made up for by strict justice.</li></ul>
+<h2>Rizal vs. Morga</h2>
+<div class="tw"><table>
+<thead><tr><th>Issue</th><th>Morga</th><th>Rizal</th></tr></thead>
+<tbody>
+<tr><td>Standpoint</td><td>Spanish colonial official writing about Spanish achievements</td><td>Filipino nationalist annotating from the colonized people’s side</td></tr>
+<tr><td>Pre-Hispanic Filipinos</td><td>Described their laws, writing, trade, and customs, but within a story of Spanish progress</td><td>Used those same details as proof of an advanced civilization</td></tr>
+<tr><td>Effect of Spanish rule</td><td>Brought Christianity, order, and civilization</td><td>Brought decline, exploitation, and demoralization</td></tr>
+<tr><td>The friars</td><td>Generally favorable to the religious orders</td><td>Openly critical (anti-friar)</td></tr>
+</tbody></table></div>
+
+
+</section>
+<section class="chapter" id="ch2">
+<div class="cn">CHAPTER 02</div><div class="ct">Week 10 · Propaganda Movement, Tripartite View, La Solidaridad &amp; La Liga Filipina</div>
+<p class="ci">The <strong><mark class="k">Propaganda Movement</mark></strong> was a peaceful campaign by Filipino reformists (ilustrados) in Spain for reforms: equality of Filipinos and Spaniards, representation in the Cortes, freedom of speech and the press, and Filipinization of the parishes. Its voice was <strong><mark class="k">La Solidaridad</mark></strong> (<mark class="k">Feb 15, 1889</mark> – <mark class="k">Nov 15, 1895</mark>), led by <mark class="k">Graciano Lopez Jaena</mark>, <mark class="k">Marcelo H. del Pilar</mark>, and Jose Rizal.</p>
+<h2>The Tripartite View of Philippine History</h2>
+<div class="isg">
+<div class="isc a"><div class="ico">SPANISH VIEW</div><div class="inm"><mark class="k">Bipartite</mark> (two parts)</div><div class="idc">1) Before Spain: backward, uncivilized. 2) After Spain: civilized through Spanish rule and Christianity.</div></div>
+<div class="isc g"><div class="ico">PROPAGANDISTS’ VIEW</div><div class="inm"><mark class="k">Tripartite</mark> (three parts)</div><div class="idc">1) <strong>Pre-colonial:</strong> a flourishing civilization. 2) <strong>Colonial:</strong> a period of <em>decline</em>, not progress. 3) <strong>Future:</strong> nationhood and redemption.</div></div>
+</div>
+<ul>
+<li>The Propagandists rejected Spain’s “civilizing mission” and turned its two-part story into three.</li>
+<li><strong>Rizal had the most comprehensive and consistent</strong> version, and was the most thorough in challenging the “civilizing mission” claim.</li>
+<li>Del Pilar and Lopez Jaena shared the framework but saw the third stage as progress with the “mother country” Spain; Rizal’s third stage is a Philippines evolving into a <strong>nation out of ethnic diversity</strong>.</li>
+<li>Aim: expose the evils of colonial rule, give Filipinos a nationalist history, and build love of country.</li>
+<li>Reading: <em>A Legacy of the Propaganda: The <mark class="k">Tripartite</mark> View of Philippine History</em> by <strong><mark class="k">Zeus Salazar</mark></strong>.</li>
+</ul>
+<h2>Triumvirate of the Propaganda Movement</h2>
+<div class="pg">
+<div class="pcrd"><div class="pnm">Jose Rizal</div><div class="pttl">Novelist &amp; intellectual</div><div class="pdsc">Pen names: <mark class="k">Laong Laan</mark>, <mark class="k">Dimasalang</mark>.</div></div>
+<div class="pcrd"><div class="pnm"><mark class="k">Graciano Lopez Jaena</mark></div><div class="pttl">Orator · 1st editor of <mark class="k">La Solidaridad</mark></div><div class="pdsc">Known for his speeches; wrote “Fray Botod.”</div></div>
+<div class="pcrd"><div class="pnm"><mark class="k">Marcelo H. del Pilar</mark></div><div class="pttl">“<mark class="k">Plaridel</mark>” · editor after Lopez Jaena</div><div class="pdsc">Satirist and organizer; led the paper from late 1889.</div></div>
+</div>
+<div class="isg">
+<div class="isc"><div class="ico">QUINCENARIO (FORTNIGHTLY)</div><div class="inm"><mark class="k">La Solidaridad</mark></div><div class="idc">Founded <strong><mark class="k">Feb 15, 1889</mark>, <mark class="k">Barcelona</mark></strong> (later moved to Madrid). Editors: Lopez Jaena, then del Pilar. Aim: voice Philippine grievances in Spain and seek reform. <strong>Last issue <mark class="k">Nov 15, 1895</mark>.</strong></div></div>
+<div class="isc a"><div class="ico">CIVIC ASSOCIATION</div><div class="inm"><mark class="k">La Liga Filipina</mark></div><div class="idc">Founded by Rizal on <strong><mark class="k">July 3, 1892</mark>, <mark class="k">Tondo</mark>, Manila</strong>. Aim: unite Filipinos into one body and provide mutual protection. Members’ contributions were meant to support the reform campaign. Rizal was arrested days later and exiled to <mark class="k">Dapitan</mark>.</div></div>
+</div>
+</section>
+<section class="chapter" id="ch3">
+<div class="cn">CHAPTER 03</div><div class="ct">Weeks 11–13 · Noli Me Tangere</div>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Fact</th></tr></thead>
+<tbody>
+<tr><td>Meaning</td><td><em>Huwag Mo Akong Salingin</em> / “Touch Me Not”; English translation <em><mark class="k">The Social Cancer</mark></em> (Derbyshire)</td></tr>
+<tr><td>Published</td><td><mark class="k">March 21, 1887</mark>, <mark class="k">Berlin</mark>; financed by <strong><mark class="k">Maximo Viola</mark></strong></td></tr>
+<tr><td>Dedication</td><td><strong><mark class="k">Sa Aking Bayan</mark></strong> (“To My Fatherland”)</td></tr>
+<tr><td>Tone</td><td>Romantic, hopeful, reformist</td></tr>
+<tr><td>Chapters</td><td>63 plus an Epilogue (64 kabanata in Filipino editions)</td></tr>
+<tr><td>Theme</td><td>The “social cancer”: abuse by friars and officials, injustice, <mark class="k">colonial mentality</mark>, and a failing education system</td></tr>
+<tr><td>Message</td><td>Awaken the Filipino through education and reform</td></tr>
+<tr><td>Extra facts</td><td>Title from the Gospel (John 20:17), like a lesion that worsens when touched; Viola lent ₱300 for 2,000 copies</td></tr>
+</tbody></table></div>
+<h2>Plot in Brief</h2>
+<p>Crisostomo Ibarra returns after seven years in Europe and is welcomed at a dinner hosted by Kapitan Tiago, where Padre Damaso insults the memory of Ibarra’s father. Ibarra learns that Don Rafael died in prison after a conflict with a friar and that his body was dug up and thrown into the lake. Ibarra plans a school for San Diego and is loved by Maria Clara, but Padre Damaso and Padre Salvi oppose him. At a lunch Damaso insults Ibarra’s father again; Ibarra attacks him and is excommunicated. Enemies stage a rebellion and blame Ibarra, who is arrested. <strong>Elias</strong> helps him escape and is shot on the lake, dying at dawn. Maria Clara enters a convent. Sisa goes mad and dies, and her son Basilio survives.</p>
+<h2>Key Events by Chapter</h2>
+<div class="tw"><table>
+<thead><tr><th>Chapter</th><th>Event</th></tr></thead>
+<tbody>
+<tr><td>1 · Isang Pagtitipon</td><td>The gathering at Kapitan Tiago’s house</td></tr>
+<tr><td>3 · Ang Hapunan</td><td>Dinner scene; Damaso insults Ibarra’s father</td></tr>
+<tr><td>12 · Araw ng mga Patay</td><td>All Saints’ Day; the exhumed body of Don Rafael</td></tr>
+<tr><td>16 · Si Sisa</td><td>Introduction of Sisa and her sons</td></tr>
+<tr><td>23 · Ang Piknik</td><td>The excursion; Elias saves Ibarra from the crocodile</td></tr>
+<tr><td>34 · Ang Pananghalian</td><td>The lunch; Ibarra attacks Padre Damaso</td></tr>
+<tr><td>50 · Ang Angkan ni Elias</td><td>Elias tells his family history</td></tr>
+<tr><td>55 · Ang Pagkakagulo</td><td>The staged rebellion</td></tr>
+<tr><td>61 · Ang Habulan sa Lawa</td><td>The chase on the lake; Elias is shot</td></tr>
+<tr><td>63 · Ang Noche Buena</td><td>Christmas Eve; Basilio and Sisa</td></tr>
+</tbody></table></div>
+<h2>Noli Cover Symbols</h2>
+<div class="box green"><div class="bico">📖</div><div class="bbd"><div class="btt"><mark class="k">Noli Me Tangere</mark> (designed by Rizal)</div><p class="btx"><strong>Filipina silhouette</strong>: Maria Clara / Inang Bayan · <strong>Cross</strong>: suffering · <strong>Pomelo blossoms and laurel</strong>: honor and fidelity · <strong>Burning torch</strong>: passion and enlightenment · <strong>Friar’s robe and hairy legs</strong>: hypocrisy and the corruption of religion.</p></div></div>
+<div class="box blue"><div class="bico">📘</div><div class="bbd"><div class="btt"><mark class="k">El Filibusterismo</mark></div><p class="btx">Rizal gave the first edition a plain cover, without the heavy symbolism of the Noli, matching its darker, more direct tone.</p></div></div>
+<h2>Noli Chapters (1–63 + Epilogue)</h2>
+<p><strong>1–10</strong> Isang Pagtitipon · Si Crisostomo Ibarra · Ang Hapunan · Erehe at Pilibustero · Isang Bituin sa Gabing Madilim · Si Kapitan Tiago · Suyuan sa Isang Asotea · Mga Alaala · Mga Bagay-bagay Tungkol sa Bayan · Ang San Diego<br/>
+<strong>11–20</strong> Ang mga Makapangyarihan · Araw ng mga Patay · Mga Babala ng Isang Unos · Si Tasyo (Baliw o Pilosopo) · Ang mga Sakristan · Si Sisa · Si Basilio · Mga Kaluluwang Naghihirap · Mga Karanasan ng Isang Guro · Ang Pulong sa Tribunal<br/>
+<strong>21–30</strong> Ang Kasaysayan ng Isang Ina · Liwanag at Dilim · Ang Piknik · Sa Gubat · Sa Bahay ng Pilosopo · Ang Bisperas ng Pista · Sa Pagtatakipsilim · Mga Sulat · Ang Umaga · Sa Simbahan<br/>
+<strong>31–40</strong> Ang Sermon · Ang Panghugos · Malayang Pag-iisip · Ang Pananghalian · Mga Usap-usapan · Unang Suliranin · Ang Kapitan Heneral · Ang Prusisyon · Si Doña Consolacion · Ang Karapatan at ang Kapangyarihan<br/>
+<strong>41–50</strong> Dalawang Panauhin · Ang mga Espadaña · Mga Balak · Pagsusuri ng Budhi · Ang mga Pinag-uusig · Ang Sabungan · Ang Dalawang Senyora · Ang Palaisipan · Ang Tinig ng mga Pinag-uusig · Ang Angkan ni Elias<br/>
+<strong>51–63</strong> Mga Pagbabago · Ang Baraha ng mga Patay at ng mga Anino · Il Buon Dio Non Dimentica · Ang Lihim ay Nabunyag · Ang Pagkakagulo · Ang Sinabi at Akala ng mga Tao · Vae Victis! · Ang Isinumpa · Ang <mark class="k">Kabayanihan</mark> at Pagmamahal sa Bayan · Ikakasal si Maria Clara · Ang Habulan sa Lawa · Nagpaliwanag si Padre Damaso · Ang Noche Buena<br/>
+<strong>Epilogo</strong> (Katapusan)</p>
+</section>
+<section class="chapter" id="ch4">
+<div class="cn">CHAPTER 04</div><div class="ct">Weeks 11–13 · El Filibusterismo</div>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Fact</th></tr></thead>
+<tbody>
+<tr><td>Meaning</td><td><em><mark class="k">Ang Paghahari ng Kasakiman</mark></em> / “<mark class="k">The Reign of Greed</mark>”; also “The Subversive”</td></tr>
+<tr><td>Published</td><td><mark class="k">Sept 18, 1891</mark>, <mark class="k">Ghent</mark>, Belgium; financed by <strong><mark class="k">Valentin Ventura</mark></strong></td></tr>
+<tr><td>Dedication</td><td><strong><mark class="k">GOMBURZA</mark></strong> (Gomez, Burgos, Zamora)</td></tr>
+<tr><td>Tone</td><td>Dark, bitter, revolutionary</td></tr>
+<tr><td>Chapters</td><td>39 (some textbooks count 38)</td></tr>
+<tr><td>Message</td><td>Avoid hatred; true freedom comes through justice, virtue, and sacrifice</td></tr>
+<tr><td>Extra facts</td><td>Begun Oct 1887 (Calamba); finished Mar 29, 1891 in Biarritz; moved to <mark class="k">Ghent</mark> in July 1891 for cheaper printing</td></tr>
+</tbody></table></div>
+<h2>Plot in Brief</h2>
+<p>Thirteen years after the Noli, Ibarra returns as the wealthy jeweler <strong>Simoun</strong>, who secretly plans a revolution to rescue Maria Clara and take revenge. He corrupts officials with his wealth and uses injustice against farmers such as Kabesang Tales. Students led by Macaraig and Isagani ask for an academy to teach Spanish, but the plan is blocked by officials. Basilio is arrested after posters appear. Juli, Basilio’s sweetheart, jumps from a convent window to escape Padre Camorra. Simoun plans to blow up the wedding feast of Paulita Gomez and Juanito Pelaez with an explosive lamp, but Isagani throws it into the river. Simoun, wounded and poisoned, dies at the home of Padre Florentino, who throws his jewels into the sea.</p>
+<h2>Key Events by Chapter</h2>
+<div class="tw"><table>
+<thead><tr><th>Chapter</th><th>Event</th></tr></thead>
+<tbody>
+<tr><td>1 · Sa Ibabaw ng Kubyerta</td><td>The steamer on the Pasig; Simoun introduced</td></tr>
+<tr><td>4 · Si Kabesang Tales</td><td>Tales’s struggle for his land</td></tr>
+<tr><td>13 · Ang Klase sa Pisika</td><td>Rote learning in the university</td></tr>
+<tr><td>30 · Si Huli</td><td>Juli’s fate</td></tr>
+<tr><td>34 · Ang Kasal ni Paulita</td><td>Paulita marries Juanito</td></tr>
+<tr><td>35 · Ang Pista</td><td>The feast and the explosive lamp</td></tr>
+<tr><td>39 · Wakas</td><td>Simoun’s death; Florentino’s speech and the sea</td></tr>
+</tbody></table></div>
+<h2>El Fili Chapters</h2>
+<p><strong>1–10</strong> Sa Ibabaw ng Kubyerta · Sa Ilalim ng Kubyerta · Ang mga Alamat · Si Kabesang Tales · Ang Noche Buena ng Isang Kutsero · Si Basilio · Si Simoun · Maligayang Pasko · Ang mga Pilato · Kayamanan at Karalitaan<br/>
+<strong>11–20</strong> Los Baños · Plácido Penitente · Ang Klase sa Pisika · Sa Bahay ng mga Estudyante · Si Ginoong Pasta · Ang mga Kasawian ng Isang Intsik · Ang Perya sa Quiapo · Ang mga Kadayaan · Ang Mitsa · Ang Nagpapalagay<br/>
+<strong>21–30</strong> Mga Anyo ng Taga-Maynila · Ang Palabas · Isang Bangkay · Mga Pangarap · Tawanan at Iyakan · Mga Paskil · Ang Prayle at ang Pilipino · Pagkatakot · Ang Huling Salita Tungkol kay Kapitan Tiyago · Si Huli<br/>
+<strong>31–39</strong> Ang Mataas na Kawani · Ang Bunga ng mga Paskil · Ang Huling Matuwid · Ang Kasal ni Paulita · Ang Pista · Ang mga Kagipitan ni Ben Zayb · Ang Hiwaga · Kasawian · Wakas</p>
+</section>
+<section class="chapter" id="ch5">
+<div class="cn">CHAPTER 05</div><div class="ct">Weeks 11–13 · Characters &amp; What They Represent</div>
+<h2>Noli Me Tangere</h2>
+<div class="tw"><table><thead><tr><th>Character</th><th>Role</th><th>What he/she represents</th></tr></thead><tbody><tr><td>Crisostomo Ibarra</td><td>Reformist hero</td><td>The idealistic Filipino youth who trusts education and peaceful reform; Rizal’s own ideals</td></tr><tr><td>Maria Clara</td><td>Ibarra’s fiancée</td><td>The ideal Filipina, and the motherland, loving but powerless</td></tr><tr><td>Elias</td><td>Ibarra’s friend</td><td>The oppressed masses and the call for radical change</td></tr><tr><td>Padre Damaso</td><td>Friar</td><td>The arrogance and abuse of the colonial church</td></tr><tr><td>Padre Salvi</td><td>Friar</td><td>Hypocrisy, lust, and cunning in religion</td></tr><tr><td>Kapitan Tiago</td><td>Rich businessman</td><td>The wealthy Filipino who serves power for his own benefit</td></tr><tr><td>Pilosopo Tasyo</td><td>Old sage</td><td>The enlightened thinker who is ignored by his own time</td></tr><tr><td>Sisa</td><td>Mother</td><td>The suffering motherland, Inang Bayan, abused by the system</td></tr><tr><td>Basilio and Crispin</td><td>Sisa’s sons</td><td>Innocent Filipino youth who are victims of abuse</td></tr><tr><td>Doña Victorina</td><td>Social climber</td><td><mark class="k">Colonial mentality</mark>: ashamed of being Filipino</td></tr><tr><td>Don Tiburcio</td><td>Fake doctor</td><td>Fraud and incompetence in the colonial professions</td></tr><tr><td>Alferez and Doña Consolacion</td><td>Guardia Civil chief and wife</td><td>Military abuse and misused power</td></tr><tr><td>Don Filipo</td><td>Tinyente mayor</td><td>The liberal Filipino leader who wants fair rule</td></tr></tbody></table></div>
+<h2>El Filibusterismo</h2>
+<div class="tw"><table><thead><tr><th>Character</th><th>Role</th><th>What he/she represents</th></tr></thead><tbody><tr><td>Simoun</td><td>Jeweler (Ibarra)</td><td>Violent revenge, a reformer turned revolutionary whose method fails</td></tr><tr><td>Basilio</td><td>Medical student</td><td>The Filipino youth who chooses a quiet path through education</td></tr><tr><td>Isagani</td><td>Poet-student</td><td>Idealistic, patriotic youth guided by love of country</td></tr><tr><td>Kabesang Tales</td><td>Farmer, later outlaw</td><td>Oppressed farmers pushed to rebel by injustice</td></tr><tr><td>Padre Florentino</td><td>Filipino priest</td><td>The moral conscience: freedom must be earned through virtue</td></tr><tr><td>Juli</td><td>Tales’s daughter</td><td>The Filipina sacrificed to abuse and desperation</td></tr><tr><td>Tandang Selo</td><td>Tales’s father</td><td>The older generation silenced by oppression</td></tr><tr><td>Paulita Gomez and Juanito Pelaez</td><td>Wedding couple</td><td>Shallow social climbing and opportunism</td></tr><tr><td>Placido Penitente</td><td>Student</td><td>Youth discouraged by a flawed education system</td></tr><tr><td>Macaraig and Sandoval</td><td>Student leader; Spanish friend</td><td>Rich reformists who lack courage; sympathetic Spaniards</td></tr><tr><td>Don Custodio</td><td>Official</td><td>Lazy, corrupt, indecisive officials</td></tr><tr><td>Ben Zayb</td><td>Journalist</td><td>A biased press that twists the truth</td></tr><tr><td>Padre Camorra</td><td>Friar</td><td>Abusive, lustful friars</td></tr><tr><td>Padre Irene, Padre Fernandez, Padre Sibyla</td><td>Friars</td><td>Friar power and influence behind the government</td></tr><tr><td>Quiroga</td><td>Chinese merchant</td><td>Opportunists who profit from corruption</td></tr><tr><td>Hermana Penchang and Hermana Bali</td><td>Devout women</td><td>Superstition and misplaced religiosity</td></tr></tbody></table></div>
+<h2>Noli vs. El Fili</h2>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>Noli Me Tangere</th><th>El Filibusterismo</th></tr></thead>
+<tbody>
+<tr><td>Time focus</td><td>The present</td><td>The future</td></tr>
+<tr><td>Hero</td><td>Ibarra, an idealist</td><td>Simoun, a vengeful revolutionary</td></tr>
+<tr><td>Solution</td><td>Reform through education</td><td>Revolt, but violence is shown to fail</td></tr>
+<tr><td>Dedication</td><td><mark class="k">Sa Aking Bayan</mark></td><td><mark class="k">GOMBURZA</mark></td></tr>
+<tr><td>Place and financier</td><td><mark class="k">Berlin</mark>; Viola</td><td><mark class="k">Ghent</mark>; Ventura</td></tr>
+</tbody></table></div>
+<h2>Relevance Today</h2>
+<ul>
+<li><strong>Corruption and favoritism</strong> in government (Don Custodio, Ben Zayb’s press).</li>
+<li><strong><mark class="k">Colonial mentality</mark></strong> and preferring everything foreign (Doña Victorina).</li>
+<li><strong>Land grabbing and the plight of farmers</strong> (Kabesang Tales).</li>
+<li><strong>Education:</strong> memorization over critical thinking (the physics class), and unequal access.</li>
+<li><strong>Abuse of power</strong> by those in authority.</li>
+</ul>
+<h2>The Importance of the Youth</h2>
+<p>Rizal called the youth the “hope of the fatherland” in his poem <em>A la Juventud Filipina</em> (1879). In the novels, Basilio, Isagani, and the students show the youth’s idealism, courage, and the danger of losing hope. A nation’s future depends on educated, principled, and engaged young people.</p>
+<h2>Character Roles: Noli Me Tangere</h2>
+<div class="tw"><table>
+<thead><tr><th>Tier</th><th>Characters</th></tr></thead>
+<tbody>
+<tr><td>Main</td><td><strong>Crisostomo Ibarra</strong>: idealistic reformist hero · <strong>Maria Clara</strong>: Ibarra’s fiancée, symbol of the Filipina · <strong>Padre Damaso</strong>: abusive friar, villain (Maria Clara’s biological father) · <strong>Elias</strong>: mysterious friend, symbol of the oppressed · <strong>Kapitan Tiago</strong>: rich, submissive businessman · <strong>Pilosopo Tasyo</strong>: old sage, Ibarra’s adviser · <strong>Sisa</strong>: mother of Basilio and Crispin; went mad</td></tr>
+<tr><td>Secondary</td><td><strong>Padre Salvi</strong>: sly, hypocritical priest · <strong>Basilio</strong>: Sisa’s son, sacristan · <strong>Crispin</strong>: Sisa’s younger son, victim · <strong>Doña Victorina</strong>: pretends to be Spanish · <strong>Don Tiburcio de Espadaña</strong>: lame quack doctor · <strong>Alperes</strong>: Guardia Civil chief · <strong>Doña Consolacion</strong>: Alperes’s wife, ex-laundrywoman · <strong>Linares</strong>: Maria Clara’s chosen suitor · <strong>Tiya Isabel</strong>: Tiago’s cousin · <strong>Don Filipo Lino</strong>: tinyente mayor of San Diego</td></tr>
+<tr><td>Others</td><td><strong>Don Rafael Ibarra</strong>: Ibarra’s late father · <strong>Doña Pia Alba</strong>: Maria Clara’s mother · <strong>Lucas</strong>: brother of the “Taong Madilaw” · <strong>Tarsilo and Bruno</strong>: oppressed brothers · <strong>Kapitan Heneral</strong>: top colonial official · <strong>Padre Sibyla</strong>: Dominican · <strong>Padre Manuel Martin</strong>: gave the sermon · <strong>Don Pedro Eibarramendia</strong>: Ibarra’s ancestor · <strong>Albino</strong>: seminarian at the picnic · <strong>Sinang, Victoria, Andeng, Inday</strong>: Maria Clara’s friends · <strong>Señor Nol Juan</strong>: foreman of the school construction</td></tr>
+</tbody></table></div>
+<h2>Character Roles: El Filibusterismo</h2>
+<div class="tw"><table>
+<thead><tr><th>Tier</th><th>Characters</th></tr></thead>
+<tbody>
+<tr><td>Main</td><td><strong>Simoun</strong>: the former Ibarra, vengeful revolutionary · <strong>Basilio</strong>: medical student · <strong>Isagani</strong>: poet-student, idealist · <strong>Kabesang Tales</strong>: farmer who lost his land and became an outlaw</td></tr>
+<tr><td>Secondary</td><td><strong>Padre Florentino</strong>: just Filipino priest · <strong>Juli (Huli)</strong>: Tales’s daughter, Basilio’s sweetheart · <strong>Tandang Selo</strong>: Tales’s father, became mute · <strong>Paulita Gomez</strong>: Isagani’s love, married Juanito · <strong>Juanito Pelaez</strong>: arrogant, opportunistic student · <strong>Placido Penitente</strong>: disillusioned student · <strong>Macaraig</strong>: student leader · <strong>Sandoval</strong>: Spanish friend of the students · <strong>Ginoong Pasta</strong>: cautious lawyer · <strong>Don Custodio</strong>: lazy, flip-flopping official · <strong>Ben Zayb</strong>: journalist who twists the truth · <strong>Padre Camorra</strong>: lewd priest · <strong>Padre Salvi</strong>: former San Diego priest · <strong>Padre Irene</strong>: the Captain-General’s adviser · <strong>Padre Fernandez</strong>: Dominican with independent views · <strong>Padre Sibyla</strong>: Dominican friar at UST · <strong>Quiroga</strong>: Chinese merchant · <strong>Doña Victorina</strong>: Paulita’s aunt · <strong>Hermana Bali</strong>: urged Juli · <strong>Hermana Penchang</strong>: rich woman Juli served</td></tr>
+</tbody></table></div>
+</section>
+<section class="chapter" id="ch6">
+<div class="cn">CHAPTER 06</div><div class="ct">Weeks 14–15 · The Philippines, A Century Hence</div>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Fact</th></tr></thead>
+<tbody>
+<tr><td>Spanish title</td><td><em><mark class="k">Filipinas Dentro de Cien Años</mark></em></td></tr>
+<tr><td>Published</td><td>Serialized in <strong><mark class="k">La Solidaridad</mark></strong> from <mark class="k">Sept 30, 1889</mark> to early 1890, in four parts</td></tr>
+<tr><td>Core question</td><td>“What will become of the Philippines a century hence?” Will it remain a Spanish colony?</td></tr>
+<tr><td>Link to earlier works</td><td>Noli showed the present; Fili sketched a future; this essay looks at possible futures</td></tr>
+</tbody></table></div>
+<h2>Main Ideas</h2>
+<ul>
+<li>Rizal reviews Spanish rule: abuses, discrimination, and the decline of the Filipinos’ morals, spirit, and customs, a people that “fell into slavery.”</li>
+<li>He insists that to read a people’s destiny one must open the book of its past.</li>
+<li><strong>If Spain gives reforms</strong> (equal rights, representation in the Cortes, just laws), the Philippines could remain tied to Spain.</li>
+<li><strong>If Spain keeps oppressing,</strong> Filipinos will eventually separate by force, as other Spanish colonies did.</li>
+<li>He also warns that other powers, including the United States, could claim the islands.</li>
+<li>Rizal’s preference was peaceful reform, but he says freedom will come when the people are ready and deserve it.</li>
+</ul>
+
+</section>
+<section class="chapter" id="ch7">
+<div class="cn">CHAPTER 07</div><div class="ct">Weeks 14–15 · Malolos Letter, Indolence &amp; Women’s Rights</div>
+<div class="law"><div class="lra"><mark class="k">DEC 12, 1888</mark> → <mark class="k">FEB 22, 1889</mark></div><div class="ltit">Letter to the Young Women of Malolos</div><div class="lyr">Written in Tagalog, in London</div><div class="ldc"><strong>20</strong> women of Malolos petitioned Gov.-Gen. Weyler for a <strong>night school to learn Spanish</strong>. The parish priest opposed them; approval came later with conditions. Del Pilar asked Rizal to write, and his letter is dated <strong><mark class="k">Feb 22, 1889</mark></strong>.</div></div>
+<ul>
+<li><strong>Education is freedom:</strong> a woman must be educated to be a good mother and a free citizen.</li>
+<li><strong>Women’s role:</strong> they shape the next generation and influence the nation.</li>
+<li><strong>Unity:</strong> strength is found in working together.</li>
+<li><strong>True religion:</strong> faith should liberate, not enslave; he criticizes blind obedience to friars.</li>
+<li><strong>Ideal woman:</strong> dignified, courageous, and educated, not submissive and ignorant.</li>
+</ul>
+<h2>Sobre la Indolencia de los Filipinos</h2>
+<p>Published in <mark class="k">La Solidaridad</mark> in five installments, <strong>July 15 – Sept 15, 1890</strong>; Rizal’s longest essay, written as an answer to the claim that Filipinos are naturally lazy. He admits some “indolence” exists, but says it is <strong>not innate</strong>; it was <strong>caused by the colonial system</strong>.</p>
+<div class="tw"><table>
+<thead><tr><th>Cause</th><th>Explanation</th></tr></thead>
+<tbody>
+<tr><td>Hot climate</td><td>A reasonable predisposition to rest, but not an excuse; work adapts to the climate</td></tr>
+<tr><td>Wars and forced labor</td><td>Insurrections, invasions, and polo y servicio reduced the population and the will to work</td></tr>
+<tr><td>Trade decline and monopoly</td><td>Restrictions, the galleon trade, corruption, and red tape discouraged industry</td></tr>
+<tr><td>Bad example of rulers</td><td>Spaniards looked down on manual labor</td></tr>
+<tr><td>Gambling</td><td>Cockfights and betting were tolerated or encouraged</td></tr>
+<tr><td>The church’s teaching</td><td>False ideas such as “why work if the rich cannot enter heaven?”</td></tr>
+<tr><td>High taxes</td><td>The fruits of labor were taken, so effort felt pointless</td></tr>
+<tr><td>Discrimination in education</td><td>Limited and unequal training for natives</td></tr>
+</tbody></table></div>
+<div class="box green"><div class="bico">🎯</div><div class="bbd"><div class="btt">Remedy</div><p class="btx">All causes reduce to two factors: limited education and the lack of national sentiment. <strong>Education and liberty</strong> are the cure. Change the system, not only blame the people.</p></div></div>
+<h2>Women’s Rights: Then and Now</h2>
+<div class="tw"><table>
+<thead><tr><th>Then (Spanish period)</th><th>Now</th></tr></thead>
+<tbody>
+<tr><td>Limited to home and religion; expected to obey husband and parents; no political voice; legal subordination to husbands</td><td>1987 Constitution (equality before the law) · <strong>RA 9710</strong> Magna Carta of Women · <strong>RA 9262</strong> Anti-VAWC Act · <strong>RA 11210</strong> Expanded Maternity Leave · anti-discrimination laws at work</td></tr>
+</tbody></table></div>
+</section>
+<section class="chapter" id="ch8">
+<div class="cn">CHAPTER 08</div><div class="ct">Weeks 14–15 · Development of Rizal’s Character, Beliefs &amp; Philosophy</div>
+<div class="tl">
+<div class="tli"><div class="tlyr">Early life</div><div class="tldot"></div><div class="tlc"><div class="tlt">Faith in learning and justice</div><div class="tld">Shaped by his mother, brother Paciano, and the execution of <mark class="k">GOMBURZA</mark> (1872), which stirred his sense of justice.</div></div></div>
+<div class="tli"><div class="tlyr">Europe</div><div class="tldot"></div><div class="tlc"><div class="tlt">Reformist and Propagandist</div><div class="tld">He sought equality and reforms for Filipinos through writing, scholarship (the Morga annotation), and <mark class="k">La Solidaridad</mark>.</div></div></div>
+<div class="tli"><div class="tlyr">1887–91</div><div class="tldot"></div><div class="tlc"><div class="tlt">From hope to disillusion</div><div class="tld">Noli is hopeful; El Fili is darker as reforms are refused.</div></div></div>
+<div class="tli"><div class="tlyr">Dapitan</div><div class="tldot"></div><div class="tlc"><div class="tlt">Service and patience</div><div class="tld">He built a school, clinic, and waterworks; he disapproved of a premature armed revolt.</div></div></div>
+<div class="tli"><div class="tlyr">Dec 1896</div><div class="tldot"></div><div class="tlc"><div class="tlt">Acceptance of sacrifice</div><div class="tld">He faced execution calmly; <em>Mi Ultimo Adios</em> and his last words show his devotion to the nation.</div></div></div>
+</div>
+<h2>Core Beliefs</h2>
+<ul><li><strong>Education</strong> is the road to freedom and progress.</li><li><strong>Unity and dignity:</strong> Filipinos must respect themselves to be respected.</li><li><strong>Peaceful reform first;</strong> freedom must be deserved, not merely seized.</li><li><strong>The past matters:</strong> a people who know their history can judge the present.</li><li><strong>Moral courage</strong> and sacrifice for the nation.</li></ul>
+</section>
+<section class="chapter" id="ch9">
+<div class="cn">CHAPTER 09</div><div class="ct">Weeks 16–17 · Jose Rizal &amp; Philippine Nationalism</div>
+<p class="ci"><strong>Nationalism</strong> is love of country and loyalty to one’s own people, shown by a shared identity, pride in the nation’s past, and the will to defend and improve it. Rizal’s nationalism grew from his writings and acts.</p>
+<h2>Rizal’s Nationalism</h2>
+<ul>
+<li>Awakens national consciousness through the novels, essays, and history.</li>
+<li>Builds <strong>unity</strong> among Filipinos (<mark class="k">La Liga Filipina</mark>, the Propaganda).</li>
+<li>Works for <strong>dignity and equality</strong> under the law.</li>
+<li>Believes <strong>education</strong> makes a free and responsible citizenry.</li>
+<li>Prefers <strong>peaceful reform</strong>, but accepts sacrifice for the country.</li>
+</ul>
+<p>Nationalism has three parts: <strong><mark class="k">makakalikasan</mark></strong> (value one’s own resources), <strong><mark class="k">makatao</mark></strong> (love of fellowman, defend dignity), and <strong><mark class="k">makabansa</mark></strong> (aware, critical, responsible citizen).</p>
+<h2>Rizal as a National Symbol</h2>
+<ul>
+<li>Aguinaldo’s government declared <mark class="k">Dec 30, 1898</mark> a day of national mourning for Rizal.</li>
+<li>He is honored by the Rizal Monument (<mark class="k">Motto Stella</mark>), Rizal Park, Rizal Day (Dec 30), Rizal Province, and his image on the one-peso coin.</li>
+</ul>
+<h2>Values Highlighted by Rizal’s Representations</h2>
+<p>Patriotism · sacrifice · courage · intelligence and love of learning · humility and dignity · education · unity · peaceful reform · service to others.</p>
+</section>
+<section class="chapter" id="ch10">
+<div class="cn">CHAPTER 10</div><div class="ct">Weeks 16–17 · Bayani at Kabayanihan &amp; Heroes</div>
+<div class="isg">
+<div class="isc"><div class="ico">BAYANI</div><div class="inm">Ang tao</div><div class="idc">The person who shows courage, sacrifice, and love of country; originally a warrior who protected the community.</div></div>
+<div class="isc g"><div class="ico"><mark class="k">KABAYANIHAN</mark></div><div class="inm">Ang gawa</div><div class="idc">The quality, deed, or sacrifice of a bayani.</div></div>
+</div>
+<h2>Origin of the Word (Nolasco, 2001)</h2>
+<ul>
+<li><em>Ang Pinagmulan ng Salitang Bayani</em> by <mark class="k">Ricardo Nolasco</mark> traces the word to an <strong>Austronesian</strong> root brought by early settlers.</li>
+<li>Bayani is tied to <strong>bayan</strong> (town, community), and early bayani were warriors who defended the community from enemies and dangers.</li>
+<li>Variants of the word appear in many Philippine languages.</li>
+</ul>
+<h2>Bayani vs. Hero</h2>
+<div class="tw"><table>
+<thead><tr><th>Bayani (Filipino)</th><th>Hero (Western)</th></tr></thead>
+<tbody>
+<tr><td>Community-based; acts with and for the bayan</td><td>Often a lone, mythical, or legendary figure</td></tr>
+<tr><td>Values humility and equality (Salazar)</td><td>Often stands above others</td></tr>
+<tr><td>Does not have to die to be a bayani; needs only to do good for the community</td><td>Often tied to death or great feats</td></tr>
+</tbody></table></div>
+<p>The concept changes over time: from warriors to revolutionaries (Rizal, Bonifacio, Mabini) to <strong>modern bayani</strong> such as OFWs (“bagong bayani”), teachers, health workers, and ordinary people like <mark class="k">Efren Peñaflorida</mark>, who ran the Pushcart Classroom.</p>
+<h2>Why Rizal?</h2>
+<p><mark class="k">Esteban de Ocampo</mark>, <em>Who Made Rizal Our Foremost National Hero?</em>, argues for Rizal’s place, citing his self-denial, courage, and moral boldness. Nationally, no law declares an official hero: the 1995 National Heroes Committee recommended nine names, but the list was never made law.</p>
+<h2>The Nine Recommended Heroes</h2>
+<p>Jose Rizal · Andres Bonifacio · Emilio Aguinaldo · Apolinario Mabini · <mark class="k">Marcelo H. del Pilar</mark> · Sultan Dipatuan Kudarat · Juan Luna · Melchora Aquino (Tandang Sora) · Gabriela Silang</p>
+<h2>Iba Pang Bayani (Other Heroes)</h2>
+<ul>
+<li><strong>Mga rebolusyonaryo at Katipunero:</strong> Lapulapu, Diego Silang, Francisco Dagohoy, Gregorio del Pilar, Antonio Luna, Miguel Malvar, Macario Sakay, Leon Kilat</li>
+<li><strong>Mga propagandista:</strong> <mark class="k">Graciano Lopez Jaena</mark>, Mariano Ponce, Jose Maria Panganiban</li>
+<li><strong>Mga bayani ng digmaan at martir:</strong> <mark class="k">GOMBURZA</mark> (Mariano Gomez, Jose Burgos, Jacinto Zamora; binitay noong 1872), Jose Abad Santos, Benigno “Ninoy” Aquino Jr.</li>
+<li><strong>Mga bayani ng kababaihan:</strong> Melchora Aquino, Gabriela Silang, Trinidad Tecson, Agueda Kahabagan, Gregoria de Jesus, Josefa Llanes Escoda</li>
+<li><strong>Mga makabagong bayani:</strong> manggagawa, magsasaka, guro, healthcare workers, OFW (“bagong bayani”), sundalo, pulis, kawani ng gobyerno, at ordinaryong mamamayan sa oras ng sakuna</li>
+</ul>
+</section>
+<section class="chapter" id="ch11">
+<div class="cn">CHAPTER 11</div><div class="ct">Weeks 16–17 · Mga Pambansang Simbolo</div>
+<h2>Mga Pambansang Simbolo at Kahulugan</h2>
+<div class="tw"><table>
+<thead><tr><th>Simbolo</th><th>Uri</th><th>Kahulugan</th></tr></thead>
+<tbody>
+<tr><td>Watawat ng Pilipinas</td><td>Pambansang watawat</td><td>Ito ay sumisimbolo sa <mark class="k">kalayaan</mark>, <mark class="k">pagmamahal sa bayan</mark>, <mark class="k">sakripisyo</mark>, <mark class="k">pagkakapantay-pantay</mark>, at <mark class="k">pagkakaisa</mark> ng mga Pilipino. <strong>Puting tatsulok</strong>: <mark class="k">pagkakapantay-pantay</mark> (gayundin <mark class="k">kapayapaan</mark> at <mark class="k">kadalisayan</mark>) · <strong>Bughaw na guhit</strong>: <mark class="k">kapayapaan</mark>, <mark class="k">katotohanan</mark>, at <mark class="k">katarungan</mark> · <strong>Pulang guhit</strong>: <mark class="k">pagkamakabayan</mark> at <mark class="k">katapangan</mark> · <strong>Araw na may walong sinag</strong>: ang walong unang lalawigang naghimagsik laban sa Espanya (Maynila, Bulacan, Pampanga, Nueva Ecija, Tarlac, Laguna, Batangas, Cavite) · <strong>Tatlong bituin</strong>: Luzon, Visayas, at Mindanao. Sa panahon ng digmaan, nasa itaas ang pulang guhit.</td></tr>
+<tr><td>Lupang Hinirang</td><td>Pambansang awit</td><td>Ito ay sumisimbolo sa <mark class="k">pagmamahal sa bayan</mark>, <mark class="k">kalayaan</mark>, at kahandaang magsakripisyo para sa bansa. Ang musika ay mula kay <mark class="k">Julian Felipe</mark>; unang tinugtog noong <mark class="k">Hunyo 12, 1898</mark> sa Kawit; ang titik ay hango sa tulang “Filipinas” ni <mark class="k">Jose Palma</mark>.</td></tr>
+<tr><td><mark class="k">Maka-Diyos</mark>, <mark class="k">Maka-Tao</mark>, <mark class="k">Makakalikasan</mark>, <mark class="k">Makabansa</mark></td><td>Pambansang motto</td><td>Ito ay sumisimbolo sa mga pagpapahalaga ng isang mabuting Pilipino: pagmamahal sa Diyos, sa kapwa, sa kalikasan, at sa bayan.</td></tr>
+<tr><td>Eskudo at Dakilang Selyo</td><td>Coat of arms</td><td>Ang araw na may walong sinag at tatlong bituin ay kapareho ng kahulugan sa watawat; ang leon at agila ay paalala ng panahon ng pananakop ng Espanyol at Amerikano.</td></tr>
+<tr><td>Sampaguita</td><td>Pambansang bulaklak</td><td>Ito ay sumisimbolo sa <mark class="k">kalinisan at kababaang-loob</mark> (gayundin <mark class="k">kadalisayan</mark>, <mark class="k">kasimplehan</mark>, at <mark class="k">lakas</mark>).</td></tr>
+<tr><td>Narra</td><td>Pambansang puno</td><td>Ito ay sumisimbolo sa <mark class="k">katatagan at tibay</mark> (gayundin <mark class="k">lakas</mark>); sumasagisag sa di-matinag na diwa at <mark class="k">tibay</mark> ng pagkatao ng mga Pilipino.</td></tr>
+<tr><td>Philippine Eagle (Haribon)</td><td>Pambansang ibon</td><td>Ito ay sumisimbolo sa <mark class="k">lakas, tapang, at kalayaan</mark> (gayundin <mark class="k">kapangyarihan</mark> at pagmamahal sa <mark class="k">kalayaan</mark>), pati sa pagiging natatangi ng mga Pilipino. Dating tinawag na monkey-eating eagle.</td></tr>
+<tr><td>Philippine Pearl (Perlas)</td><td>Pambansang hiyas</td><td>Ito ay sumisimbolo sa <mark class="k">yaman at ganda</mark> ng bansa, ang “Perlas ng Silangan” (<em>Perlas del Mar de Oriente</em> sa <em>Mi Ultimo Adios</em> ni Rizal).</td></tr>
+<tr><td>Arnis</td><td>Pambansang isport at martial art</td><td>Ito ay sumisimbolo sa <mark class="k">kasanayan</mark>, <mark class="k">tapang</mark>, <mark class="k">pagtatanggol sa sarili</mark>, at pamana ng lahing Pilipino.</td></tr>
+<tr><td>Filipino Sign Language</td><td>Pambansang sign language</td><td>Ito ay sumisimbolo sa pagiging kasama ng lahat at sa <mark class="k">pagkakakilanlan</mark> ng komunidad ng mga Bingi.</td></tr>
+<tr><td>Wikang Filipino</td><td>Pambansang wika</td><td>Ito ay sumisimbolo sa <mark class="k">pagkakaisa</mark> at <mark class="k">pagkakakilanlan</mark> ng bansa.</td></tr>
+<tr><td>Kalabaw</td><td>Pambansang hayop</td><td>Ito ay sumisimbolo sa <mark class="k">sipag</mark>, <mark class="k">tiyaga</mark>, at <mark class="k">lakas</mark>; ang katuwang ng magsasaka.</td></tr>
+<tr><td>Mangga</td><td>Pambansang prutas</td><td>Ito ay sumisimbolo sa <mark class="k">kasaganaan ng likas na yaman</mark>; gayundin sa tamis at yaman ng agrikultura ng bansa.</td></tr>
+<tr><td>Anahaw</td><td>Pambansang dahon</td><td>Ito ay sumisimbolo sa <mark class="k">pagiging maparaan</mark> ng mga Pilipino; ginagamit na bubong at sa mga gawang-kamay.</td></tr>
+<tr><td>Bangus</td><td>Pambansang isda</td><td>Ito ay sumisimbolo sa <mark class="k">kabuhayan</mark> at <mark class="k">biyaya</mark> ng mga katubigan ng bansa.</td></tr>
+<tr><td>Cariñosa</td><td>Pambansang sayaw</td><td>Ito ay sumisimbolo sa <mark class="k">panliligaw</mark>, <mark class="k">romansa</mark>, at <mark class="k">alindog</mark> ng mga Pilipino.</td></tr>
+<tr><td>Barong Tagalog (at Baro’t Saya)</td><td>Pambansang kasuotan</td><td>Ito ay sumisimbolo sa <mark class="k">cultural identity, tradition, at national pride</mark> (pagmamalaki sa pagka-Pilipino). Magaan at burdado ang barong, at isinusuot nang nakalabas ang laylayan; ang Baro’t Saya ay para sa kababaihan.</td></tr>
+<tr><td>Dyip · Adobo</td><td>Iminungkahing simbolo</td><td>Dyip: sumisimbolo sa <mark class="k">talino</mark>, <mark class="k">pagkamalikhain</mark>, at <mark class="k">bayanihan</mark> ng mga Pilipino. Adobo: sumisimbolo sa <mark class="k">pagkakakilanlan</mark> ng lutuing Pilipino.</td></tr>
+<tr><td>Jose Rizal</td><td>Pambansang bayani</td><td>Ito ay sumisimbolo sa <mark class="k">tapang</mark>, <mark class="k">sakripisyo</mark>, at <mark class="k">pagmamahal sa bayan</mark>.</td></tr>
+<tr><td><mark class="k">Consummatum Est</mark></td><td>Huling salita ni Rizal</td><td>Latin na ang ibig sabihin ay <strong>“Natapos na”</strong> (“It is finished”), mga salita ni Hesus sa krus (Juan 19:30). Sinabi ito ni Rizal nang barilin siya sa <mark class="k">Bagumbayan</mark> noong <mark class="k">Disyembre 30, 1896</mark> (bandang 7:03 n.u.); sumisimbolo sa pagtanggap niya sa kanyang <mark class="k">sakripisyo</mark> at sa pagkumpleto ng kanyang misyon.</td></tr>
+</tbody></table></div>
+<div class="box green"><div class="bico">🎯</div><div class="bbd"><div class="btt">Aral ng mga Simbolo</div><p class="btx">Mahalin at igalang ang bansa sa pamamagitan ng <mark class="k">pagkakaisa</mark>, pagpapahalaga sa kasaysayan at kultura, pangangalaga sa kalikasan, at pagiging mabuting mamamayan.</p></div></div>
+</section>
+<section class="chapter" id="ch12">
+<div class="cn">CHAPTER 12</div><div class="ct">Weeks 16–17 · The Knights of Rizal</div>
+<div class="law"><div class="lra"><mark class="k">DEC 30, 1911</mark> · <mark class="k">RA 646</mark></div><div class="ltit">Orden de Caballeros de Rizal</div><div class="lyr">Motto: <em><mark class="k">Non omnis moriar</mark></em> (“I shall not wholly die”)</div><div class="ldc">Founded on Rizal Day, <strong><mark class="k">Dec 30, 1911</mark></strong>, by <strong><mark class="k">Col. Antonio C. Torres</mark></strong>, Manila’s chief of police, with eight other men. Torres was the first Supreme Commander (1911–37).</div></div>
+<ul>
+<li><strong>Charter:</strong> <strong><mark class="k">Republic Act 646</mark></strong>, signed by Pres. <strong><mark class="k">Elpidio Quirino</mark></strong> on <strong><mark class="k">June 14, 1951</mark></strong>, made it a public corporation.</li>
+<li><strong>Nature:</strong> non-sectarian, non-partisan, civic, patriotic, and cultural organization.</li>
+<li><strong>Purpose:</strong> to honor Rizal, study and spread his teachings, and promote his ideals of patriotism.</li>
+<li><strong>Leadership:</strong> a nine-member Supreme Council headed by the Supreme Commander; members are addressed as “Sir.”</li>
+</ul>
+</section>
+<section class="chapter" id="ch13">
+<div class="cn">CHAPTER 13</div><div class="ct">Rizal’s Death, Burial &amp; the Rizal Monument</div>
+<div class="tl">
+<div class="tli"><div class="tlyr">Dec 30, 1896</div><div class="tldot"></div><div class="tlc"><div class="tlt">Execution and secret burial, <mark class="k">Paco Cemetery</mark></div><div class="tld">Shot at <mark class="k">Bagumbayan</mark> around 7:03 a.m.; last words <strong>“<mark class="k">Consummatum est</mark>”</strong> (“It is finished”). Buried the same day, <strong>without a coffin</strong>, unmarked, with only a few officials present.</div></div></div>
+<div class="tli"><div class="tlyr">1896–98</div><div class="tldot"></div><div class="tlc"><div class="tlt"><mark class="k">Narcisa</mark> marks the grave</div><div class="tld">Sister <strong><mark class="k">Narcisa</mark></strong> placed a small marble slab engraved <strong>“RPJ”</strong> (Rizal’s initials reversed) to hide the location.</div></div></div>
+<div class="tli"><div class="tlyr">Aug 17, 1898</div><div class="tldot"></div><div class="tlc"><div class="tlt">Exhumation</div><div class="tld">Remains dug up and placed in an <strong>ivory urn</strong>, kept at <mark class="k">Narcisa</mark>’s house in Binondo.</div></div></div>
+<div class="tli"><div class="tlyr">Dec 1912</div><div class="tldot"></div><div class="tlc"><div class="tlt">Interment in the monument base</div><div class="tld">Procession from the Ayuntamiento (Intramuros) to Luneta; remains placed under the monument.</div></div></div>
+<div class="tli"><div class="tlyr">Dec 30, 1913</div><div class="tldot"></div><div class="tlc"><div class="tlt">Monument unveiled</div><div class="tld">Rizal Park, Manila. It is technically a <strong>mausoleum</strong>.</div></div></div>
+</div>
+<div class="law"><div class="lra"><mark class="k">MOTTO STELLA</mark></div><div class="ltit">“Guiding Star”: the Rizal Monument</div><div class="lyr">Designer: <mark class="k">Richard Kissling</mark> (Swiss) · bronze and granite</div><div class="ldc">Kissling’s entry placed <strong>second</strong> in the 1905–07 international contest. First prize went to Italian <strong><mark class="k">Carlo Nicoli</mark></strong> (“Al Mártir de <mark class="k">Bagumbayan</mark>”), which was never built. The first Rizal monument was in <strong><mark class="k">Daet, Camarines Norte</mark></strong> (<mark class="k">Dec 30, 1898</mark>).</div></div>
+</section>
+<section class="chapter" id="ch14">
+<div class="cn">CHAPTER 14</div><div class="ct">Profiles, Governors-General &amp; Dates</div>
+<div class="pg">
+<div class="pcrd"><div class="pdt">NOV 30, 1863 – MAY 10, 1897</div><div class="pnm">Andres Bonifacio</div><div class="pttl">Supremo of the Katipunan</div><div class="pdsc">Born <mark class="k">Tondo</mark>; “Father of the Philippine Revolution”; self-taught; wife Gregoria de Jesus (Lakambini); Sigaw ng Pugadlawin, Aug 1896; died Maragondon, Cavite.</div></div>
+<div class="pcrd"><div class="pdt">JUN 19, 1861 – <mark class="k">DEC 30, 1896</mark></div><div class="pnm">Jose Rizal</div><div class="pttl">Calamba, Laguna → <mark class="k">Bagumbayan</mark></div><div class="pdsc">Studied in Manila and Europe (medicine, philosophy). Works: Noli (1887), Fili (1891), Mi Ultimo Adios. Founded <mark class="k">La Liga Filipina</mark> (1892).</div></div>
+<div class="pcrd"><div class="pdt">AUG 30, 1850 – JUL 4, 1896</div><div class="pnm"><mark class="k">Marcelo H. del Pilar</mark></div><div class="pttl">Bulakan, Bulacan · “<mark class="k">Plaridel</mark>”</div><div class="pdsc">Lawyer, writer, journalist. Works: Diariong Tagalog, Dasalan at Tocsohan, Cai-igat Cayo. Editor of <mark class="k">La Solidaridad</mark>. Died of tuberculosis in <mark class="k">Barcelona</mark>.</div></div>
+</div>
+<h2>Governors-General Linked to Rizal</h2>
+<div class="tw"><table>
+<thead><tr><th>Governor-General</th><th>Connection</th></tr></thead>
+<tbody>
+<tr><td><mark class="k">Emilio Terrero</mark></td><td><mark class="k">Noli Me Tangere</mark> (summoned Rizal over the “subversive” novel)</td></tr>
+<tr><td><mark class="k">Valeriano Weyler</mark></td><td>Calamba land issue; also the Malolos petition (1888)</td></tr>
+<tr><td><mark class="k">Eulogio Despujol</mark></td><td>Exiled Rizal to <mark class="k">Dapitan</mark> (1892)</td></tr>
+<tr><td><mark class="k">Camilo de Polavieja</mark></td><td>Enforced Rizal’s death sentence (1896)</td></tr>
+</tbody></table></div>
+<h2>Counting Time</h2>
+<p><strong>Siglo</strong> = 100 yrs · <strong>Dekada</strong> = 10 yrs · <strong>Milenyo</strong> = 1,000 yrs. Noli (1887): 19th century, 1880s, 2nd millennium. Fili (1891): 19th century, 1890s, 2nd millennium.</p>
+<p><strong>Presidents after Rizal, in order:</strong> Aguinaldo · Quezon · Osmeña · Laurel · Roxas · Quirino · Magsaysay · Garcia · Macapagal · Marcos · C. Aquino · Ramos · Estrada · Arroyo · B. Aquino III · Duterte · Marcos Jr.</p>
+</section>
+<section class="chapter" id="ch15">
+<div class="cn">CHAPTER 15</div><div class="ct">Rapid Recall &amp; Quiz Traps</div>
+<div class="tw"><table>
+<thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td>Who wrote the Sucesos, and when?</td><td><mark class="k">Antonio de Morga</mark>, 1609, Mexico City.</td></tr><tr><td>Where and when did Rizal publish his annotated edition?</td><td><mark class="k">Paris</mark>, 1890.</td></tr><tr><td>The three propositions of the annotation?</td><td>Pre-Spanish culture; destruction by colonization; present not necessarily better than the past.</td></tr><tr><td>Spanish vs. Propagandist view of history?</td><td><mark class="k">Bipartite</mark> vs. <mark class="k">tripartite</mark> (pre-colonial, colonial decline, future nationhood).</td></tr><tr><td>Who wrote “A Legacy of the Propaganda: The <mark class="k">Tripartite</mark> View”?</td><td><mark class="k">Zeus Salazar</mark>.</td></tr><tr><td>Who financed Noli? Fili?</td><td><mark class="k">Maximo Viola</mark>; <mark class="k">Valentin Ventura</mark>.</td></tr><tr><td>To whom is each novel dedicated?</td><td>Noli: “<mark class="k">Sa Aking Bayan</mark>.” Fili: <mark class="k">GOMBURZA</mark>.</td></tr><tr><td>Where and when was each novel printed?</td><td>Noli: <mark class="k">Berlin</mark>, 1887. Fili: <mark class="k">Ghent</mark>, 1891.</td></tr><tr><td>Who represents the oppressed masses? The suffering motherland?</td><td>Elias; Sisa.</td></tr><tr><td>What does Doña Victorina represent?</td><td><mark class="k">Colonial mentality</mark>.</td></tr><tr><td>Who is Simoun?</td><td>The disguised Ibarra, now a jeweler and revolutionary.</td></tr><tr><td>Who stops the explosion at the wedding feast?</td><td>Isagani, who throws the lamp into the river.</td></tr><tr><td>When was The Philippines, A Century Hence published?</td><td><mark class="k">La Solidaridad</mark>, from <mark class="k">Sept 30, 1889</mark> (four parts).</td></tr><tr><td>Malolos: how many women, and when?</td><td>20 women; petition <mark class="k">Dec 12, 1888</mark>; letter <mark class="k">Feb 22, 1889</mark>.</td></tr><tr><td>When was the Indolence essay published?</td><td><mark class="k">La Solidaridad</mark>, July 15 – Sept 15, 1890 (five installments).</td></tr><tr><td>Two factors behind indolence?</td><td>Limited education and lack of national sentiment; remedy: education and liberty.</td></tr><tr><td>Who wrote Ang Pinagmulan ng Salitang Bayani?</td><td><mark class="k">Ricardo Nolasco</mark> (2001).</td></tr><tr><td>Founder of the Knights of Rizal?</td><td><mark class="k">Col. Antonio C. Torres</mark>, <mark class="k">Dec 30, 1911</mark>; chartered by <mark class="k">RA 646</mark> (<mark class="k">June 14, 1951</mark>).</td></tr><tr><td>Rizal’s last words?</td><td><mark class="k">Consummatum est</mark> (“It is finished”).</td></tr></tbody></table></div>
+<h2>Common Traps</h2>
+<div class="mlst">
+<div class="mitem"><div class="mnm">Noli vs Fili</div><div class="mdc">Do not swap financiers (Viola/Ventura), places (<mark class="k">Berlin</mark>/<mark class="k">Ghent</mark>), or dedications (Bayan/<mark class="k">GOMBURZA</mark>).</div></div>
+<div class="mitem"><div class="mnm">Malolos count</div><div class="mdc">20 women, not 21.</div></div>
+<div class="mitem"><div class="mnm">Past, present, future</div><div class="mdc">Morga = past; Noli = present; Fili = future.</div></div>
+<div class="mitem"><div class="mnm">Bayani vs hero</div><div class="mdc">Bayani is communal and rooted in bayan; hero is the Western lone figure.</div></div>
+<div class="mitem"><div class="mnm">Knights of Rizal</div><div class="mdc">Founded 1911, chartered 1951; do not confuse with the 1892 <mark class="k">La Liga Filipina</mark>.</div></div>
+<div class="mitem"><div class="mnm">Sampaguita vs Narra</div><div class="mdc">Sampaguita: kalinisan, kababaang-loob (also kadalisayan, kasimplehan, lakas). Narra: katatagan at tibay (also lakas). Agila: lakas, tapang, kalayaan (also kapangyarihan).</div></div>
+<div class="mitem"><div class="mnm">Noli chapters</div><div class="mdc">63 + Epilogue. The removed chapter is “Elías y Salomé.”</div></div>
+<div class="mitem"><div class="mnm">Solidaridad vs Liga</div><div class="mdc"><mark class="k">La Solidaridad</mark>: <mark class="k">Feb 15, 1889</mark>, <mark class="k">Barcelona</mark>, newspaper. <mark class="k">La Liga Filipina</mark>: <mark class="k">July 3, 1892</mark>, <mark class="k">Tondo</mark>, civic society.</div></div>
+<div class="mitem"><div class="mnm">Monument</div><div class="mdc">“<mark class="k">Motto Stella</mark>” by Kissling (2nd place); Nicoli won first but his design was never built. Unveiled 1913.</div></div>
+<div class="mitem"><div class="mnm">RPJ</div><div class="mdc">Rizal’s initials reversed (Rizal, Protasio, José); marker placed by <mark class="k">Narcisa</mark> at Paco.</div></div>
+<div class="mitem"><div class="mnm">Tiya Isabel</div><div class="mdc">Tiago’s cousin, not his sister-in-law.</div></div>
+<div class="mitem"><div class="mnm">“Official” hero</div><div class="mdc">The 1995 committee list of nine was never enacted; no law declares any national hero.</div></div>
+<div class="mitem"><div class="mnm">Motto vs nationalism</div><div class="mdc">The national motto has four parts: <mark class="k">Maka-Diyos</mark>, <mark class="k">Maka-Tao</mark>, <mark class="k">Makakalikasan</mark>, <mark class="k">Makabansa</mark>. Rizal’s nationalism uses <mark class="k">makakalikasan</mark>, <mark class="k">makatao</mark>, and <mark class="k">makabansa</mark>.</div></div>
+</div>
+</section>
+<div class="footer"><p>QCU Academic OS · 2026 · Compiled by <strong>KianoRoku18Ino</strong> · github.com/KianoRoku18Ino</p></div>
+</main>
+</body>
+</html>
