@@ -34,6 +34,13 @@
                   "label": "Complete Week 10-18 Reviewer",
                   "order": 1002,
                   "html": "assets/guides/year-1/sem-1/rizal/complete-week-10-18-reviewer.html"
+                },
+                {
+                  "id": "complete-week-10-18-quiz",
+                  "kind": "special",
+                  "label": "Complete Week 10-18 Quiz",
+                  "order": 1003,
+                  "html": "assets/guides/year-1/sem-1/rizal/complete-week-10-18-quiz.html"
                 }
               ]
             },
