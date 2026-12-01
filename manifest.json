@@ -256,6 +256,13 @@
                   "label": "Week12-17 Reviewer",
                   "order": 1003,
                   "html": "assets/guides/year-1/sem-1/socsci3/week12-17-reviewer.html"
+                },
+                {
+                  "id": "week12-17-quiz",
+                  "kind": "special",
+                  "label": "Week12-17 Quiz",
+                  "order": 1004,
+                  "html": "assets/guides/year-1/sem-1/socsci3/week12-17-quiz.html"
                 }
               ]
             },
