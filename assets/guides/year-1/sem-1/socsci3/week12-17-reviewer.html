@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SOCSCI3 · Weeks 12–17 | Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* --- CORE PALETTE (shared across every subject - do not change) --- */
+/* --- ACCENT SWAP: add ONE extra variable per subject, matched to the subject's identity ---
+   RIZAL    -> --maroon:#B91C3C   (border tint stays blue, maroon used sparingly for RIZAL-specific tags)
+   HUM2     -> --violet:#8B5CF6  and --bdr becomes rgba(139,92,246,.15)  (violet-tinted borders)
+   SOCSCI3  -> --cyan:#06B6D4    (border tint stays blue)
+   PATHFIT1 -> no new hue; --bdr becomes rgba(16,185,129,.15) (green-tinted borders), --sw:260px (shorter subject name)
+   CC101/CC102/WS101 (technical/core) -> keep default blue border tint, no extra hue needed
+   Default rule: only shift --bdr's tint (and add one named hue var) when the subject's identity calls for it
+   (humanities/ethics -> violet, history/law -> maroon, social science -> cyan, PE/health -> green).
+   Otherwise leave the palette exactly as below. */
+:root{--bg:#0B1426;--bgd:#080E1A;--bgc:#111D33;--bgr:#162038;--bgcode:#060D18;--blue:#3B82F6;--bluedim:#1D4ED8;--amber:#F59E0B;--green:#10B981;--red:#EF4444;--purple:#8B5CF6;--t1:#E2E8F0;--t2:#94A3B8;--t3:#64748B;--bdr:rgba(59,130,246,.15);--sw:285px;--cyan:#06B6D4}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;font-size:15px}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bgd)}::-webkit-scrollbar-thumb{background:var(--bluedim);border-radius:3px}
+
+/* Sidebar */
+.sidebar{position:fixed;top:0;left:0;width:var(--sw);height:100vh;background:var(--bgc);border-right:1px solid var(--bdr);overflow-y:auto;z-index:100}
+.sbh{padding:20px 17px 13px;border-bottom:1px solid var(--bdr);background:var(--bgd)}
+.sbb{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:2px;margin-bottom:4px}
+.sbt{font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:700;line-height:1.3}
+.sbs{font-size:11px;color:var(--t3);margin-top:3px}
+ul.nvl{padding:9px 0;list-style:none}
+.nvs{padding:9px 17px 3px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3)}
+.nvi a{display:flex;align-items:center;gap:8px;padding:7px 17px;text-decoration:none;color:var(--t2);font-size:13px;transition:all .2s;border-left:3px solid transparent}
+.nvi a:hover,.nvi a.act{color:var(--t1);background:rgba(59,130,246,.08);border-left-color:var(--blue)}
+.nvi a.act{color:var(--blue);font-weight:500}
+.nn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);min-width:20px}
+
+/* Main / Hero */
+.main{margin-left:var(--sw)}
+.hero{background:linear-gradient(135deg,var(--bgd),var(--bg),var(--bgc));border-bottom:1px solid var(--bdr);padding:52px 52px 42px;position:relative;overflow:hidden}
+.hero::before{content:'01001000';position:absolute;top:-10px;right:15px;font-family:'JetBrains Mono',monospace;font-size:115px;font-weight:900;color:rgba(59,130,246,.04);letter-spacing:-5px;user-select:none;line-height:1}
+.he{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:3px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.he::before{content:'';width:24px;height:1px;background:var(--blue)}
+.ht{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;line-height:1.05;margin-bottom:5px;background:linear-gradient(90deg,#E2E8F0,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hs{font-size:18px;color:var(--t2);margin-bottom:19px;font-weight:400}
+.hm{display:flex;gap:10px;flex-wrap:wrap}
+.mp{background:var(--bgr);border:1px solid var(--bdr);padding:5px 12px;border-radius:20px;font-size:11px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.mp span{color:var(--amber)}
+
+/* Chapter shell */
+.chapter{padding:44px 52px;border-bottom:1px solid var(--bdr);max-width:970px}
+.cn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:3px;margin-bottom:6px}
+.ct{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-bottom:10px;padding-bottom:13px;border-bottom:1px solid var(--bdr)}
+.ci{font-size:15px;color:var(--t2);line-height:1.85}
+h2{font-family:'Space Grotesk',sans-serif;font-size:19.5px;font-weight:600;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+h2::before{content:'';width:4px;height:19px;background:var(--blue);border-radius:2px;flex-shrink:0}
+h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--blue);margin:22px 0 9px}
+p{color:var(--t2);margin-bottom:11px;line-height:1.82}
+p strong{color:var(--t1);font-weight:600}
+
+/* Callout boxes (blue=info/link, amber=caution, green=confirmed/tip, red=warning) */
+.box{border-radius:8px;padding:13px 17px;margin:15px 0;display:flex;gap:11px;align-items:flex-start}
+.bico{font-size:17px;flex-shrink:0;margin-top:1px}
+.bbd{flex:1}
+.btt{font-weight:600;font-size:13px;margin-bottom:3px}
+.btx{font-size:13px;line-height:1.7;color:var(--t2);margin:0}
+.blue{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2)}.blue .btt{color:var(--blue)}
+.amber{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2)}.amber .btt{color:var(--amber)}
+.green{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2)}.green .btt{color:var(--green)}
+.red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}.red .btt{color:var(--red)}
+
+/* Tables */
+.tw{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--bgr);color:var(--t1);font-weight:600;padding:10px 13px;text-align:left;border-bottom:2px solid var(--blue);font-size:12px}
+tbody tr{border-bottom:1px solid var(--bdr)}
+tbody tr:hover{background:rgba(59,130,246,.04)}
+tbody td{padding:9px 13px;color:var(--t2);vertical-align:top}
+tbody td:first-child{color:var(--t1);font-weight:500}
+.tag{display:inline-block;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.tb{background:rgba(59,130,246,.15);color:var(--blue)}.ta{background:rgba(245,158,11,.15);color:var(--amber)}.tg{background:rgba(16,185,129,.15);color:var(--green)}.tr2{background:rgba(239,68,68,.15);color:var(--red)}
+.nt td:not(:first-child){color:var(--amber);font-family:'JetBrains Mono',monospace}
+
+/* Code blocks */
+.codeblock{background:var(--bgcode);border:1px solid var(--bdr);border-radius:8px;margin:15px 0;overflow:hidden}
+.cbhd{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:var(--bgr);border-bottom:1px solid var(--bdr)}
+.cbhl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:1px}
+.dots{display:flex;gap:4px}.dot{width:9px;height:9px;border-radius:50%}.dr{background:#EF4444}.dy{background:#F59E0B}.dg{background:#10B981}
+pre{padding:16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.75;color:#C4D4E8}
+
+/* Numbered steps */
+.steps{margin:15px 0}
+.step{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.snum{background:var(--blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;font-family:'JetBrains Mono',monospace}
+.sc{flex:1}
+.sl{font-weight:600;color:var(--t1);font-size:13px;margin-bottom:2px}
+.sd{color:var(--t2);font-size:13px;line-height:1.7}
+.sd code{font-family:'JetBrains Mono',monospace;background:var(--bgr);padding:1px 5px;border-radius:3px;font-size:11.5px;color:var(--amber)}
+
+/* Timeline */
+.tl{margin:15px 0}
+.tli{display:flex;gap:14px;margin-bottom:18px;position:relative}
+.tli::before{content:'';position:absolute;left:73px;top:30px;width:1px;height:calc(100% + 5px);background:var(--bdr)}
+.tli:last-child::before{display:none}
+.tlyr{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--amber);font-weight:700;min-width:58px;padding-top:12px;text-align:right}
+.tldot{width:9px;height:9px;background:var(--blue);border-radius:50%;border:2px solid var(--bg);flex-shrink:0;margin-top:14px}
+.tlc{background:var(--bgc);border:1px solid var(--bdr);border-radius:8px;padding:11px 15px;flex:1}
+.tlt{font-weight:600;color:var(--t1);font-size:13px;margin-bottom:3px}
+.tld{color:var(--t2);font-size:12.5px;line-height:1.65}
+
+/* 2-up feature grid cards (with faint background watermark letter/number via data-g) */
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.gc{background:var(--bgc);border:1px solid var(--bdr);border-radius:10px;padding:15px 17px;position:relative;overflow:hidden}
+.gc::before{content:attr(data-g);position:absolute;top:-10px;right:7px;font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:900;color:rgba(59,130,246,.05);line-height:1}
+.gera{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);margin-bottom:4px}
+.gtit{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--t1);margin-bottom:7px}
+.gsp{font-size:12.5px;color:var(--t2);margin:0;line-height:1.7}
+.gsp strong{color:var(--blue)}
+
+/* 3-up compact profile cards */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:15px 0}
+.pcrd{background:var(--bgc);border:1px solid var(--bdr);border-radius:10px;padding:13px 15px}
+.pnm{font-weight:700;color:var(--t1);font-size:13px;margin-bottom:2px}
+.pdt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);margin-bottom:4px}
+.pttl{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:4px}
+.pdsc{font-size:12px;color:var(--t2);line-height:1.6}
+
+/* Layer/list rows (e.g. OSI model, protocol stacks) */
+.osi{margin:15px 0}
+.osil{display:flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid var(--bdr);margin-bottom:-1px;transition:background .15s}
+.osil:hover{background:rgba(59,130,246,.04)}
+.osil:first-child{border-radius:8px 8px 0 0}
+.osil:last-child{border-radius:0 0 8px 8px}
+.osin{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;min-width:22px;color:var(--amber)}
+.osnm{font-weight:600;color:var(--t1);min-width:115px;font-size:13px}
+.osip{font-size:11px;color:var(--blue);font-family:'JetBrains Mono',monospace;min-width:155px}
+.osid{font-size:12.5px;color:var(--t2);flex:1}
+
+/* 2-up top-accent info cards (.a=amber .g=green .p=purple, default=blue) */
+.isg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.isc{background:var(--bgc);border:1px solid var(--bdr);border-radius:10px;padding:15px 17px;border-top:3px solid var(--blue)}
+.isc.a{border-top-color:var(--amber)}.isc.g{border-top-color:var(--green)}.isc.p{border-top-color:var(--purple)}
+.ico{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:3px}
+.inm{font-weight:700;font-size:14px;color:var(--t1);margin-bottom:6px}
+.idc{font-size:12.5px;color:var(--t2);line-height:1.7}
+.ieg{font-size:11.5px;color:var(--green);margin-top:6px}
+
+/* Mistake/pitfall list */
+.mlst{margin:11px 0}
+.mitem{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--bdr);align-items:flex-start}
+.mitem:last-child{border-bottom:none}
+.mnm{font-weight:700;color:var(--red);min-width:110px;font-size:13px}
+.mdc{font-size:13px;color:var(--t2);line-height:1.65}
+
+/* ASCII/file-tree block */
+.tree{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bgcode);border:1px solid var(--bdr);border-radius:8px;padding:15px 19px;color:var(--t2);line-height:2;margin:12px 0;overflow-x:auto;white-space:pre}
+
+/* Law/citation callout (RA numbers, formal definitions, primary-source quotes) */
+.law{background:var(--bgc);border:1px solid var(--bdr);border-left:4px solid var(--red);border-radius:8px;padding:15px 17px;margin:11px 0}
+.lra{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red);font-weight:700;margin-bottom:3px}
+.ltit{font-size:15px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.lyr{font-size:11px;color:var(--t3);margin-bottom:7px}
+.ldc{font-size:13px;color:var(--t2);line-height:1.75}
+
+ul,ol{padding-left:17px;margin:8px 0}
+li{color:var(--t2);margin-bottom:4px;font-size:13px;line-height:1.75}
+li strong{color:var(--t1)}
+
+.footer{padding:34px 52px;background:var(--bgd);border-top:1px solid var(--bdr);text-align:center}
+.footer p{color:var(--t3);font-size:12px;margin:0;line-height:1.8}
+.footer strong{color:var(--blue)}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.hero,.chapter{padding:28px 18px}.gg,.pg,.isg{grid-template-columns:1fr}}
+
+.subln{color:var(--t2);font-size:13px;line-height:1.75;margin:2px 0 2px 2px}
+h3{color:var(--cyan)}
+h4.lab{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--amber);margin:16px 0 6px}
+li ol,li ul{margin:4px 0 6px}
+.nvi a{font-size:12.5px}
+td .tag{margin-right:3px}
+@media print{.sidebar{display:none}.main{margin-left:0}body{background:#fff;color:#000}}
+
+/* Keyword highlight: words to memorize */
+mark.k{background:rgba(245,158,11,.18);color:#FCD34D;padding:1px 4px;border-radius:4px;font-weight:600}
+/* Keyword column in the key terms table */
+td.hk{min-width:150px}
+@media print{mark.k{background:#FDE68A;color:#000}}
+</style></head><body>
+<nav class="sidebar"><div class="sbh"><div class="sbb">SOCSCI3 · QCU</div><div class="sbt">The Contemporary World</div><div class="sbs">Weeks 12–17 · Reviewer · 2026</div></div>
+<ul class="nvl"><li class="nvs">Introduction</li>
+<li class="nvi"><a href="#overview"><span class="nn">00</span>Contents</a></li>
+<li class="nvs">Part I · Media Platforms and Globalization</li>
+
+<li class="nvi"><a href="#ch1"><span class="nn">01</span>Media Platforms: Definition, Examples, and Types</a></li>
+<li class="nvi"><a href="#ch2"><span class="nn">02</span>Globalization</a></li>
+<li class="nvi"><a href="#ch3"><span class="nn">03</span>Media Platforms and Globalization</a></li>
+<li class="nvi"><a href="#ch4"><span class="nn">04</span>The Six Roles of Media Platforms</a></li>
+<li class="nvi"><a href="#ch5"><span class="nn">05</span>Positive and Negative Effects of Media Globalization</a></li>
+<li class="nvi"><a href="#ch6"><span class="nn">06</span>Misinformation vs. Disinformation</a></li>
+<li class="nvi"><a href="#ch7"><span class="nn">07</span>Cultural Globalization vs. Cultural Homogenization</a></li>
+<li class="nvi"><a href="#ch8"><span class="nn">08</span>Digital Divide</a></li>
+<li class="nvi"><a href="#ch9"><span class="nn">09</span>The Global Village and Media Convergence</a></li>
+<li class="nvi"><a href="#ch10"><span class="nn">10</span>Digital Citizenship</a></li>
+<li class="nvi"><a href="#ch11"><span class="nn">11</span>Philippine Legal Bases</a></li>
+<li class="nvi"><a href="#ch12"><span class="nn">12</span>Media Platforms and Filipino Society</a></li>
+<li class="nvi"><a href="#ch13"><span class="nn">13</span>Responsible Use of Media Platforms</a></li>
+
+
+<li class="nvi"><a href="#ch14"><span class="nn">14</span>Summary and Closing Statement</a></li>
+
+<li class="nvs">Part II · Global Population and Mobility</li>
+<li class="nvi"><a href="#ch15"><span class="nn">15</span>Global Population</a></li>
+<li class="nvi"><a href="#ch16"><span class="nn">16</span>Demographic Transition</a></li>
+<li class="nvi"><a href="#ch17"><span class="nn">17</span>Migration</a></li>
+<li class="nvi"><a href="#ch18"><span class="nn">18</span>Urbanization</a></li>
+<li class="nvi"><a href="#ch19"><span class="nn">19</span>Relationship Among the Four Concepts</a></li>
+<li class="nvi"><a href="#ch20"><span class="nn">20</span>Key Takeaways</a></li>
+
+<li class="nvs">Part III · Globalization Amidst the Deadly Pandemic</li>
+<li class="nvi"><a href="#ch21"><span class="nn">21</span>Introduction: Globalization and COVID-19</a></li>
+<li class="nvi"><a href="#ch22"><span class="nn">22</span>Understanding COVID-19 as a Global Pandemic</a></li>
+<li class="nvi"><a href="#ch23"><span class="nn">23</span>Global Transportation and the Global Economy (Relationships 1–2)</a></li>
+<li class="nvi"><a href="#ch24"><span class="nn">24</span>Digital Technology and Global Health Cooperation (Relationships 3–4)</a></li>
+<li class="nvi"><a href="#ch25"><span class="nn">25</span>Employment, Education, and Culture (Relationships 5–7)</a></li>
+<li class="nvi"><a href="#ch26"><span class="nn">26</span>Positive and Negative Effects of Globalization During the Pandemic</a></li>
+<li class="nvi"><a href="#ch27"><span class="nn">27</span>The Philippines and Globalization During COVID-19</a></li>
+<li class="nvi"><a href="#ch28"><span class="nn">28</span>Globalization and the North–South Divide</a></li>
+<li class="nvi"><a href="#ch29"><span class="nn">29</span>Lessons Learned from Globalization Amidst the Pandemic</a></li>
+<li class="nvi"><a href="#ch30"><span class="nn">30</span>The Future of Globalization After the Pandemic</a></li>
+<li class="nvi"><a href="#ch31"><span class="nn">31</span>Generalization and Key Takeaways</a></li>
+<li class="nvs">Quick reference</li>
+<li class="nvi"><a href="#ch32"><span class="nn">32</span>Key Terms Quick Reference</a></li>
+</ul></nav>
+<main class="main">
+<div class="hero"><div class="he">QCU Academic OS · 2026</div><div class="ht">SOCSCI3</div>
+<div class="hs">Weeks 12–17 · Reviewer</div>
+<div class="hm"><div class="mp">Course: <span>The Contemporary World</span></div><div class="mp">Part I: <span>Media Platforms and Globalization</span></div><div class="mp">Part II: <span>Global Population and Mobility</span></div><div class="mp">Part III: <span>Globalization Amidst the Deadly Pandemic</span></div><div class="mp">Type: <span>Social science · reviewer</span></div></div></div>
+<section class="chapter" id="overview"><div class="cn">CONTENTS</div><div class="ct">SOCSCI3 · The Contemporary World · Reviewer</div><p class="ci">Covers <strong>Media Platforms and Globalization</strong> (Weeks 12–13), <strong>Global Population and Mobility</strong> (Week 14), and <strong>Globalization Amidst the Deadly Pandemic</strong> (Weeks 16–17). <mark class="k">Highlighted words</mark> are the keywords to remember.</p><div class="tw"><table class=""><thead><tr><th>Chapter</th><th>Part</th><th>Topic</th></tr></thead><tbody><tr><td>01</td><td>Part I</td><td>Media Platforms: Definition, Examples, and Types</td></tr><tr><td>02</td><td>Part I</td><td>Globalization</td></tr><tr><td>03</td><td>Part I</td><td>Media Platforms and Globalization</td></tr><tr><td>04</td><td>Part I</td><td>The Six Roles of Media Platforms</td></tr><tr><td>05</td><td>Part I</td><td>Positive and Negative Effects of Media Globalization</td></tr><tr><td>06</td><td>Part I</td><td>Misinformation vs. Disinformation</td></tr><tr><td>07</td><td>Part I</td><td>Cultural Globalization vs. Cultural Homogenization</td></tr><tr><td>08</td><td>Part I</td><td>Digital Divide</td></tr><tr><td>09</td><td>Part I</td><td>The Global Village and Media Convergence</td></tr><tr><td>10</td><td>Part I</td><td>Digital Citizenship</td></tr><tr><td>11</td><td>Part I</td><td>Philippine Legal Bases</td></tr><tr><td>12</td><td>Part I</td><td>Media Platforms and Filipino Society</td></tr><tr><td>13</td><td>Part I</td><td>Responsible Use of Media Platforms</td></tr><tr><td>14</td><td>Part I</td><td>Summary and Closing Statement</td></tr><tr><td>15</td><td>Part II</td><td>Global Population</td></tr><tr><td>16</td><td>Part II</td><td>Demographic Transition</td></tr><tr><td>17</td><td>Part II</td><td>Migration</td></tr><tr><td>18</td><td>Part II</td><td>Urbanization</td></tr><tr><td>19</td><td>Part II</td><td>Relationship Among the Four Concepts</td></tr><tr><td>20</td><td>Part II</td><td>Key Takeaways</td></tr><tr><td>21</td><td>Part III</td><td>Introduction: Globalization and COVID-19</td></tr><tr><td>22</td><td>Part III</td><td>Understanding COVID-19 as a Global Pandemic</td></tr><tr><td>23</td><td>Part III</td><td>Global Transportation and the Global Economy (Relationships 1–2)</td></tr><tr><td>24</td><td>Part III</td><td>Digital Technology and Global Health Cooperation (Relationships 3–4)</td></tr><tr><td>25</td><td>Part III</td><td>Employment, Education, and Culture (Relationships 5–7)</td></tr><tr><td>26</td><td>Part III</td><td>Positive and Negative Effects of Globalization During the Pandemic</td></tr><tr><td>27</td><td>Part III</td><td>The Philippines and Globalization During COVID-19</td></tr><tr><td>28</td><td>Part III</td><td>Globalization and the North–South Divide</td></tr><tr><td>29</td><td>Part III</td><td>Lessons Learned from Globalization Amidst the Pandemic</td></tr><tr><td>30</td><td>Part III</td><td>The Future of Globalization After the Pandemic</td></tr><tr><td>31</td><td>Part III</td><td>Generalization and Key Takeaways</td></tr><tr><td>32</td><td>Reference</td><td>Key Terms Quick Reference</td></tr></tbody></table></div></section>
+
+<section class="chapter" id="ch1"><div class="cn">CHAPTER 01 · PART I</div><div class="ct">Media Platforms: Definition, Examples, and Types</div>
+<h2>WHAT ARE MEDIA PLATFORMS?</h2>
+<ol><li>Channels or services used to create, share, and receive information.</li><li>Allow people to communicate and exchange ideas.</li><li>Provide access to news, entertainment, education, and business opportunities.</li><li>Connect individuals regardless of geographical location.</li></ol>
+<h3>Examples:</h3>
+<ul><li>Facebook</li><li>YouTube</li><li>TikTok</li><li>Instagram</li><li>Netflix</li><li>Spotify</li><li>Television and radio</li><li>Online news websites</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Media platforms help people communicate and share information.</p></div></div>
+<h2>TYPES OF MEDIA PLATFORMS</h2>
+<ol><li><strong><mark class="k">Social Media</mark>:</strong> Facebook, Instagram, TikTok<ul><li>Connect people and share content.</li></ul></li><li><strong><mark class="k">Video-Sharing Platforms</mark>:</strong> YouTube<ul><li>Share educational videos and entertainment.</li></ul></li><li><strong><mark class="k">Streaming Platforms</mark>:</strong> Netflix, Spotify<ul><li>Provide movies, television programs, and music.</li></ul></li><li><strong><mark class="k">Messaging Platforms</mark>:</strong> Messenger, WhatsApp<ul><li>Enable instant communication.</li></ul></li><li><strong><mark class="k">Traditional Media</mark>:</strong> Television, radio, newspapers<ul><li>Deliver news and information.</li></ul></li><li><strong><mark class="k">Educational Platforms</mark>:</strong> Google Classroom<ul><li>Support teaching and learning.</li></ul></li></ol>
+</section>
+<section class="chapter" id="ch2"><div class="cn">CHAPTER 02 · PART I</div><div class="ct">Globalization</div>
+<h2>WHAT IS GLOBALIZATION?</h2>
+<ul><li>Increasing connections among countries and people.</li><li>Allows products, services, information, and ideas to cross borders.</li><li>Promotes international communication and cooperation.</li><li>Influences culture, education, business, politics, and society.</li></ul>
+<h3>Examples:</h3>
+<ul><li>Buying smartphones manufactured abroad.</li><li>Watching Korean dramas in the Philippines.</li><li>Attending international online seminars.</li><li>Communicating with friends in other countries.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Globalization makes countries and people increasingly interconnected.</p></div></div>
+</section>
+<section class="chapter" id="ch3"><div class="cn">CHAPTER 03 · PART I</div><div class="ct">Media Platforms and Globalization</div>
+<h2>MEDIA PLATFORMS AND GLOBALIZATION</h2>
+<ul><li>Media platforms make global communication faster.</li><li>Information can reach international audiences within seconds.</li><li>Cultural products can become popular worldwide.</li><li>Businesses can promote products internationally.</li><li>Students can access educational resources from other countries.</li><li>People can participate in international discussions.</li></ul>
+<h3>Example:</h3>
+<ul><li>A Filipino creator uploads a TikTok video.</li><li>Viewers from different countries watch and share it.</li><li>The video introduces Filipino culture to a global audience.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Media platforms help connect the world through communication and information.</p></div></div>
+</section>
+<section class="chapter" id="ch4"><div class="cn">CHAPTER 04 · PART I</div><div class="ct">The Six Roles of Media Platforms</div>
+<h2>ROLE 1: GLOBAL COMMUNICATION</h2>
+<ul><li>Connects people across geographical boundaries.</li><li>Enables instant messaging and video calls.</li><li>Helps families maintain relationships.</li><li>Supports international friendships and partnerships.</li><li>Improves communication between businesses and customers.</li></ul>
+<h3>Example:</h3>
+<ul><li>An Overseas Filipino Worker (OFW) uses Messenger to communicate with family members in the Philippines.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Impact:</strong> Distance becomes less of a barrier to communication.</p></div></div>
+<h2>ROLE 2: CULTURAL GLOBALIZATION</h2>
+<ul><li>Spreads music, movies, fashion, food, and traditions.</li><li>Introduces people to different cultures.</li><li>Encourages cultural exchange.</li><li>Helps local artists reach international audiences.</li><li>Influences lifestyles, preferences, and interests.</li></ul>
+<h3>Examples:</h3>
+<ul><li>K-pop becoming popular in the Philippines.</li><li>Filipino food gaining international recognition.</li><li>Japanese anime attracting global audiences.</li><li>Filipino creators promoting local traditions online.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Media platforms allow cultures to cross national borders.</p></div></div>
+<h2>ROLE 3: GLOBAL NEWS AND INFORMATION</h2>
+<ul><li>Provides access to international news.</li><li>Delivers updates about disasters and emergencies.</li><li>Increases awareness of global issues.</li><li>Allows information to spread quickly.</li><li>Encourages public participation in social issues.</li></ul>
+<h3>Examples:</h3>
+<ul><li>Receiving typhoon warnings through official online channels.</li><li>Learning about climate change.</li><li>Following international elections and conflicts.</li></ul>
+<h3>Challenge:</h3>
+<ul><li>False information can also spread rapidly.</li></ul>
+<div class="box amber"><div class="bico">⚠️</div><div class="bbd"><p class="btx"><strong>Reminder:</strong> Verify information before believing or sharing it.</p></div></div>
+<h2>ROLE 4: GLOBAL BUSINESS AND TRADE</h2>
+<ul><li>Allows businesses to advertise products online.</li><li>Connects sellers with international customers.</li><li>Creates opportunities for small entrepreneurs.</li><li>Supports online selling and digital marketing.</li><li>Helps businesses understand consumer preferences.</li></ul>
+<h3>Example:</h3>
+<ul><li>A Filipino entrepreneur sells handmade products through <mark class="k">social media</mark> and receives inquiries from foreign customers.</li></ul>
+<h3>Benefits:</h3>
+<ul><li>Wider market reach.</li><li>Increased promotional opportunities.</li><li>Potential for business growth.</li></ul>
+<h3>Challenges:</h3>
+<ul><li>Strong competition.</li><li>Online scams.</li><li>Shipping and payment difficulties.</li></ul>
+<h2>ROLE 5: EDUCATION AND KNOWLEDGE</h2>
+<ul><li>Provides access to online learning materials.</li><li>Connects students with international educators.</li><li>Supports online seminars and webinars.</li><li>Encourages research and collaboration.</li><li>Develops digital literacy and research skills.</li></ul>
+<h3>Example:</h3>
+<ul><li>A QCU student watches an international lecture about globalization on YouTube.</li></ul>
+<h3>Benefits:</h3>
+<ul><li>Wider access to information.</li><li>Flexible learning opportunities.</li><li>Exposure to different perspectives.</li></ul>
+<h3>Challenges:</h3>
+<ul><li>Unreliable internet access.</li><li><mark class="k">Misinformation</mark>.</li><li>Unequal access to digital devices.</li></ul>
+<h2>ROLE 6: POLITICS AND PUBLIC OPINION</h2>
+<ul><li>Spreads information about government policies.</li><li>Encourages discussions about public issues.</li><li>Supports online advocacy campaigns.</li><li>Provides opportunities for civic participation.</li><li>Helps bring attention to community concerns.</li></ul>
+<h3>Example:</h3>
+<ul><li>Students launch an online campaign promoting environmental protection.</li></ul>
+<h3>Risks:</h3>
+<ul><li>Political <mark class="k">misinformation</mark>.</li><li>Online harassment.</li><li>Manipulation of public opinion.</li><li>Increased conflict between groups.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Evaluate political information critically before sharing it.</p></div></div>
+</section>
+<section class="chapter" id="ch5"><div class="cn">CHAPTER 05 · PART I</div><div class="ct">Positive and Negative Effects of Media Globalization</div>
+<h2>POSITIVE EFFECTS OF MEDIA GLOBALIZATION</h2>
+<ul><li>Faster global communication.</li><li>Greater cultural awareness.</li><li>Wider educational opportunities.</li><li>Increased business opportunities.</li><li>Easier access to international information.</li><li>Greater awareness of global problems.</li><li>Improved international cooperation.</li><li>Opportunities to promote Filipino culture.</li></ul>
+<h3>Example:</h3>
+<ul><li>A Filipino filmmaker shares a short film online and gains international viewers.</li></ul>
+<h2>NEGATIVE EFFECTS OF MEDIA GLOBALIZATION</h2>
+<ul><li><mark class="k">Misinformation</mark> and <mark class="k">disinformation</mark>.</li><li>Loss of privacy.</li><li>Cyberbullying and online harassment.</li><li><mark class="k">Cultural homogenization</mark>.</li><li><mark class="k">Digital divide</mark>.</li><li>Excessive screen time.</li><li>Online scams and fraud.</li><li>Dependence on digital platforms.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Media platforms provide opportunities, but they also create risks that require responsible management.</p></div></div>
+</section>
+<section class="chapter" id="ch6"><div class="cn">CHAPTER 06 · PART I</div><div class="ct">Misinformation vs. Disinformation</div>
+<h2>MISINFORMATION VS. DISINFORMATION</h2>
+<h3>Misinformation</h3>
+<ul><li>False or inaccurate information shared regardless of intent to deceive.</li></ul>
+<h3>Example:</h3>
+<ul><li>A person unknowingly shares an outdated announcement as if it were current.</li></ul>
+<h3>Disinformation</h3>
+<ul><li>False or misleading information deliberately created or spread to deceive people.</li></ul>
+<h3>Example:</h3>
+<ul><li>Someone creates a fake government announcement to collect personal information.</li></ul>
+<h3>How to Respond:</h3>
+<ul><li>Check the original source.</li><li>Compare information with credible news organizations.</li><li>Consult official government websites.</li><li>Avoid sharing unverified claims.</li></ul>
+</section>
+<section class="chapter" id="ch7"><div class="cn">CHAPTER 07 · PART I</div><div class="ct">Cultural Globalization vs. Cultural Homogenization</div>
+<h2>CULTURAL GLOBALIZATION VS. CULTURAL HOMOGENIZATION</h2>
+<h3>Cultural Globalization</h3>
+<ul><li>The spread and exchange of cultural ideas and practices.</li><li>Encourages people to learn about different cultures.</li></ul>
+<h3>Example:</h3>
+<ul><li>Filipinos learning Korean expressions through Korean entertainment.</li></ul>
+<h3>Cultural Homogenization</h3>
+<ul><li>The increasing similarity of cultures, sometimes reducing the visibility of local traditions.</li></ul>
+<h3>Example:</h3>
+<ul><li>Foreign trends becoming so dominant that young people become less familiar with local cultural practices.</li></ul>
+<h3>Key Takeaway:</h3>
+<ul><li>Appreciate international cultures while preserving Filipino identity.</li></ul>
+</section>
+<section class="chapter" id="ch8"><div class="cn">CHAPTER 08 · PART I</div><div class="ct">Digital Divide</div>
+<h2>DIGITAL DIVIDE</h2>
+<ul><li>Refers to unequal access to digital technology.</li><li>Some people have reliable internet and modern devices.</li><li>Others have limited connectivity or no suitable devices.</li><li>Differences in digital skills also affect access to opportunities.</li></ul>
+<h3>Example:</h3>
+<ul><li>One student attends online classes using a laptop and stable internet.</li><li>Another student depends on a shared mobile phone and an unreliable connection.</li></ul>
+<h3>Effects:</h3>
+<ul><li>Unequal learning opportunities.</li><li>Difficulty accessing information.</li><li>Limited economic participation.</li></ul>
+<h3>Possible Solutions:</h3>
+<ul><li>Improve internet infrastructure.</li><li>Expand access to affordable devices.</li><li>Provide digital literacy programs.</li><li>Support underserved communities.</li></ul>
+</section>
+<section class="chapter" id="ch9"><div class="cn">CHAPTER 09 · PART I</div><div class="ct">The Global Village and Media Convergence</div>
+<h2>THE GLOBAL VILLAGE</h2>
+<h3>Associated with Marshall McLuhan</h3>
+<ul><li>Communication technologies make the world seem smaller.</li><li>People can learn about events happening far away.</li><li>Information travels rapidly across national borders.</li><li>People can communicate in real time.</li><li>International communities can develop online.</li></ul>
+<h3>Example:</h3>
+<ul><li>Filipinos discuss a major international sporting event with people from different countries while it is happening.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Technology creates a stronger sense of worldwide connection, even when people remain geographically separated.</p></div></div>
+<h2>MEDIA CONVERGENCE</h2>
+<h3>Definition:</h3>
+<ul><li>The integration of different forms of media through digital technology.</li></ul>
+<h3>Examples:</h3>
+<ul><li>Smartphones combine photography, messaging, video, music, and internet access.</li><li>Smart televisions provide streaming services and online content.</li><li>Computers allow users to read news, attend meetings, and watch videos.</li></ul>
+<h3>Benefits:</h3>
+<ul><li>Convenience.</li><li>Faster information access.</li><li>Multiple communication options.</li><li>Easier content creation and distribution.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> One device can now perform many functions that previously required separate technologies.</p></div></div>
+</section>
+<section class="chapter" id="ch10"><div class="cn">CHAPTER 10 · PART I</div><div class="ct">Digital Citizenship</div>
+<h2>DIGITAL CITIZENSHIP</h2>
+<h3>Definition:</h3>
+<ul><li>The responsible, ethical, safe, and respectful use of digital technology.</li></ul>
+<h3>Responsibilities of a Digital Citizen:</h3>
+<ul><li>Verify information before sharing.</li><li>Protect personal information.</li><li>Respect other people's opinions.</li><li>Avoid cyberbullying.</li><li>Respect copyright and intellectual property.</li><li>Use strong passwords.</li><li>Report harmful online behavior.</li><li>Balance screen time with other activities.</li></ul>
+<h3>Example:</h3>
+<ul><li>A student checks a news report's credibility before reposting it.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Responsible digital citizens contribute to a safer online community.</p></div></div>
+</section>
+<section class="chapter" id="ch11"><div class="cn">CHAPTER 11 · PART I</div><div class="ct">Philippine Legal Bases</div>
+<h2>PHILIPPINE LEGAL BASES</h2>
+<div class="law"><div class="lra">1. <mark class="k">Republic Act No. 10173</mark></div><div class="ltit"><mark class="k">Data Privacy Act of 2012</mark>.</div><div class="ldc">Protects personal information and regulates its processing.</div></div>
+<div class="law"><div class="lra">2. <mark class="k">Republic Act No. 10175</mark></div><div class="ltit"><mark class="k">Cybercrime Prevention Act of 2012</mark>.</div><div class="ldc">Addresses specified cybercrime offenses.</div></div>
+<div class="law"><div class="lra">3. <mark class="k">Republic Act No. 10627</mark></div><div class="ltit"><mark class="k">Anti-Bullying Act of 2013</mark>.</div><div class="ldc">Requires elementary and secondary schools to adopt anti-bullying policies.</div></div>
+<div class="law"><div class="lra">4. <mark class="k">Republic Act No. 8293</mark></div><div class="ltit"><mark class="k">Intellectual Property Code of the Philippines</mark>.</div><div class="ldc">Protects intellectual property rights, including copyright.</div></div>
+<div class="law"><div class="lra">5. <mark class="k">Republic Act No. 11930</mark></div><div class="ltit">Anti-Online Sexual Abuse or Exploitation of Children and Anti-Child Sexual Abuse or Exploitation Materials Act.</div><div class="ldc">Addresses online sexual abuse and exploitation of children and related prohibited materials.</div></div>
+<h3>Application:</h3>
+<ul><li>Protect privacy.</li><li>Respect intellectual property.</li><li>Avoid prohibited online conduct.</li><li>Promote safe and responsible technology use.</li></ul>
+</section>
+<section class="chapter" id="ch12"><div class="cn">CHAPTER 12 · PART I</div><div class="ct">Media Platforms and Filipino Society</div>
+<h2>MEDIA PLATFORMS AND FILIPINO SOCIETY</h2>
+<h3>Overseas Filipino Workers</h3>
+<ul><li>Maintain relationships with families through video calls.</li></ul>
+<h3>Filipino Content Creators</h3>
+<ul><li>Promote Philippine culture to international audiences.</li></ul>
+<h3>Philippine Tourism</h3>
+<ul><li>Introduce local destinations to international travelers.</li></ul>
+<h3>Filipino Students</h3>
+<ul><li>Access international learning resources and online seminars.</li></ul>
+<h3>Social Advocacy</h3>
+<ul><li>Raise awareness of environmental and social issues.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key Point:</strong> Media platforms connect Filipino communities to global opportunities and discussions.</p></div></div>
+</section>
+<section class="chapter" id="ch13"><div class="cn">CHAPTER 13 · PART I</div><div class="ct">Responsible Use of Media Platforms</div>
+<h2>RESPONSIBLE USE OF MEDIA PLATFORMS</h2>
+<ul><li>Think before posting.</li><li>Check the accuracy of information.</li><li>Protect personal and sensitive data.</li><li>Avoid sharing private photographs without permission.</li><li>Respect cultural and individual differences.</li><li>Avoid spreading rumors.</li><li>Practice responsible screen time.</li><li>Use credible educational sources.</li><li>Respect intellectual property.</li><li>Report scams and abusive behavior.</li></ul>
+<div class="box amber"><div class="bico">⚠️</div><div class="bbd"><p class="btx"><strong>Remember:</strong> Digital actions can have real-world consequences.</p></div></div>
+</section>
+
+
+<section class="chapter" id="ch14"><div class="cn">CHAPTER 14 · PART I</div><div class="ct">Summary and Closing Statement</div>
+<h2>SUMMARY</h2>
+<h3>Media Platforms</h3>
+<ul><li>Tools for communication and information sharing.</li></ul>
+<h3>Globalization</h3>
+<ul><li>Increasing connections among countries and people.</li></ul>
+<h3>Relationship</h3>
+<ul><li>Media platforms help information, ideas, culture, and business activities cross national borders.</li></ul>
+<h3>Positive Effects</h3>
+<ul><li>Communication, education, cultural exchange, and economic opportunities.</li></ul>
+<h3>Negative Effects</h3>
+<ul><li><mark class="k">Misinformation</mark>, privacy risks, cyberbullying, inequality, and cultural pressures.</li></ul>
+<h3>Solution</h3>
+<ul><li>Media literacy, <mark class="k">digital citizenship</mark>, responsible communication, and equal access to technology.</li></ul>
+<h2>MEDIA PLATFORMS CONNECT THE WORLD, BUT RESPONSIBLE USERS MAKE GLOBAL CONNECTIONS MEANINGFUL.</h2>
+<ul><li>Use technology to learn.</li><li>Use media to communicate responsibly.</li><li>Respect cultural differences.</li><li>Protect your privacy.</li><li>Verify information.</li><li>Support Filipino culture.</li><li>Contribute positively to the global community.</li></ul>
+
+
+</section>
+
+<section class="chapter" id="ch15"><div class="cn">CHAPTER 15 · PART II</div><div class="ct">Global Population</div>
+<h2>I. Global Population</h2>
+<h4 class="lab">Meaning of Global Population</h4>
+<ul><li><mark class="k">Global population</mark> refers to the total number of people living in the world at a particular time.</li><li>It examines how the human population increases, decreases, and distributes itself across different countries and regions.</li><li>Population changes affect the economy, environment, education, healthcare, employment, and government services.</li><li><mark class="k">Population growth</mark> is influenced by birth rates, death rates, and migration.</li></ul>
+<h3>Important Concepts in Global Population</h3>
+<ul><li><strong><mark class="k">Birth Rate (Natality)</mark></strong>: The number of live births in a population within a specific period.</li><li><strong><mark class="k">Death Rate (Mortality)</mark></strong>: The number of deaths in a population within a specific period.</li><li><strong><mark class="k">Fertility Rate</mark></strong>: The average number of children a woman is expected to have during her reproductive years.</li><li><strong><mark class="k">Life Expectancy</mark></strong>: The average number of years a person is expected to live.</li><li><strong><mark class="k">Population Density</mark></strong>: The number of people living in a specific area.</li><li><strong><mark class="k">Population Distribution</mark></strong>: How people are spread across different geographical locations.</li><li><strong><mark class="k">Population Growth</mark></strong>: The increase in the number of people living in a particular area over time.</li></ul>
+<h3>Factors Affecting Global Population</h3>
+<ul><li>Availability of food and natural resources.</li><li>Access to healthcare and medical technology.</li><li>Economic opportunities and employment.</li><li>Education, particularly women's education.</li><li>Cultural and religious beliefs regarding family size.</li><li>Government policies on family planning.</li><li>Migration and movement of people.</li><li>Wars, diseases, natural disasters, and pandemics.</li></ul>
+<h3>Effects of Population Growth</h3>
+<ul><li>Increased demand for food, water, housing, and electricity.</li><li>Greater pressure on healthcare and educational institutions.</li><li>Increased competition for employment.</li><li>Environmental degradation and pollution.</li><li>Expansion of cities and residential communities.</li><li>Greater demand for government infrastructure and public services.</li></ul>
+<h3>Example in the Philippine Setting:</h3>
+<ul><li>Increasing population creates greater demand for classrooms, hospitals, transportation, housing, and employment.</li><li>Highly populated areas such as Metro Manila experience traffic congestion, overcrowding, and pressure on public services.</li></ul>
+</section>
+<section class="chapter" id="ch16"><div class="cn">CHAPTER 16 · PART II</div><div class="ct">Demographic Transition</div>
+<h2>II. Demographic Transition</h2>
+<h4 class="lab">Meaning of Demographic Transition</h4>
+<ul><li><mark class="k">Demographic transition</mark> refers to the process of population change as a country develops economically and socially.</li><li>It explains how birth rates and death rates change as societies move from less developed to more industrialized conditions.</li><li>Generally, countries experience high birth and death rates in the early stages of development and lower rates as living conditions improve.</li></ul>
+<h3>Five Stages of Demographic Transition</h3>
+<h4 class="lab">Stage 1: High Stationary</h4>
+<ul><li><mark class="k">High birth rate</mark>.</li><li><mark class="k">High death rate</mark>.</li><li><mark class="k">Population growth</mark> is very slow.</li><li>Limited healthcare, poor sanitation, diseases, and food shortages.</li><li>Example: Pre-industrial societies.</li></ul>
+<h4 class="lab">Stage 2: Early Expanding</h4>
+<ul><li><mark class="k">Birth rate remains high</mark>.</li><li><mark class="k">Death rate decreases</mark>.</li><li>Population grows rapidly.</li><li>Improved sanitation, food supply, and healthcare reduce deaths.</li><li>Example: Countries experiencing significant improvements in public health.</li></ul>
+<h4 class="lab">Stage 3: Late Expanding</h4>
+<ul><li><mark class="k">Birth rate begins to decrease</mark>.</li><li><mark class="k">Death rate remains low</mark>.</li><li>Population continues growing but at a slower rate.</li><li>Education, urbanization, women's employment, and family planning influence smaller family sizes.</li></ul>
+<h4 class="lab">Stage 4: Low Stationary</h4>
+<ul><li><mark class="k">Low birth rate</mark>.</li><li><mark class="k">Low death rate</mark>.</li><li><mark class="k">Population growth</mark> becomes slow or stable.</li><li>People tend to have smaller families.</li><li>Better healthcare and higher living standards.</li></ul>
+<h4 class="lab">Stage 5: Declining Population</h4>
+<ul><li><mark class="k">Birth rate becomes lower than the death rate</mark>.</li><li>Population may decrease.</li><li><mark class="k">Aging population</mark> becomes a major concern.</li><li>Labor shortages and increased pension and healthcare costs may occur.</li><li>Examples often discussed include <mark class="k">Japan and South Korea</mark>.</li></ul>
+<h4 class="lab">Importance of Demographic Transition</h4>
+<ul><li>Helps governments plan healthcare and educational services.</li><li>Guides employment and economic development policies.</li><li>Helps determine future housing and infrastructure requirements.</li><li>Explains why some countries have young populations while others have aging populations.</li><li>Helps governments prepare for population decline or rapid <mark class="k">population growth</mark>.</li></ul>
+<h4 class="lab">Application in the Philippines</h4>
+<ul><li>The Philippines has experienced declining fertility and mortality rates over time.</li><li><mark class="k">Population growth</mark> continues, although the pace has slowed.</li><li>The country needs to prepare for the changing needs of its young, working-age, and older populations.</li></ul>
+</section>
+<section class="chapter" id="ch17"><div class="cn">CHAPTER 17 · PART II</div><div class="ct">Migration</div>
+<h2>III. Migration</h2>
+<h4 class="lab">Meaning of Migration</h4>
+<ul><li>Migration refers to the movement of people from one geographical location to another, either temporarily or permanently.</li><li>People migrate to seek better employment, education, security, family opportunities, or living conditions.</li><li>Migration may happen within a country or across international borders.</li></ul>
+<h3>Types of Migration</h3>
+<h4 class="lab">1. Internal Migration</h4>
+<ul><li>Movement of people within the same country.</li><li>Example: A person from Bicol moves to Metro Manila to find employment.</li><li><mark class="k">Rural-to-urban migration</mark> is a common form of <mark class="k">internal migration</mark>.</li></ul>
+<h4 class="lab">2. International Migration</h4>
+<ul><li>Movement of people from one country to another.</li><li>Example: A Filipino nurse moves to Canada for employment.</li></ul>
+<h4 class="lab">3. Rural-to-Urban Migration</h4>
+<ul><li>Movement from rural communities to cities.</li><li>Common reasons include employment, education, and better access to services.</li></ul>
+<h4 class="lab">4. Urban-to-Rural Migration</h4>
+<ul><li>Movement from cities to rural areas.</li><li>May happen because of retirement, lower living costs, remote work, or a preference for a quieter environment.</li></ul>
+<h4 class="lab">5. Forced Migration</h4>
+<ul><li>Movement caused by circumstances that make staying unsafe or impossible.</li><li>Examples include war, persecution, violence, and natural disasters.</li></ul>
+<h4 class="lab">6. Voluntary Migration</h4>
+<ul><li>Movement based on personal decisions and opportunities.</li><li>Examples include moving abroad for a better salary or pursuing higher education in another country.</li></ul>
+<h3>Push and Pull Factors of Migration</h3>
+<h4 class="lab">Push Factors</h4>
+<p>Reasons people leave their home.</p>
+<ul><li>Unemployment</li><li>Poverty</li><li>Political instability</li><li>War and violence</li><li>Natural disasters</li><li>Lack of educational opportunities</li><li>Poor living conditions</li></ul>
+<h4 class="lab">Pull Factors</h4>
+<p>Reasons people move to another place.</p>
+<ul><li>Better employment</li><li>Higher salaries</li><li>Quality education</li><li>Peace and security</li><li>Better healthcare</li><li>Family reunification</li><li>Improved living conditions</li></ul>
+<h3>Effects of Migration</h3>
+<h4 class="lab">Positive Effects</h4>
+<ul><li>Provides better employment opportunities.</li><li>Increases household income through <mark class="k">remittances</mark>.</li><li>Promotes cultural exchange and diversity.</li><li>Transfers knowledge, skills, and technology.</li><li>Helps address labor shortages in destination countries.</li></ul>
+<h4 class="lab">Negative Effects</h4>
+<ul><li><mark class="k">Brain drain</mark> or the loss of highly skilled workers.</li><li>Family separation and emotional difficulties.</li><li>Possible exploitation and discrimination of migrant workers.</li><li>Overcrowding in destination cities.</li><li>Loss of skilled professionals in the country of origin.</li></ul>
+<h4 class="lab">Migration in the Philippine Context</h4>
+<ul><li>Many Filipinos work abroad as nurses, engineers, teachers, seafarers, domestic workers, and other professionals.</li><li>Overseas Filipino Workers (OFWs) contribute to the Philippine economy through <mark class="k">remittances</mark>.</li><li>However, prolonged family separation and the loss of skilled workers remain important social concerns.</li></ul>
+<h4 class="lab">Important Terms</h4>
+<ul><li><strong><mark class="k">Immigrant</mark></strong>: A person who enters another country to live there.</li><li><strong><mark class="k">Emigrant</mark></strong>: A person who leaves their country to settle elsewhere.</li><li><strong><mark class="k">Refugee</mark></strong>: A person who has fled their country because of persecution, conflict, or serious threats and meets the applicable legal definition.</li><li><strong><mark class="k">Brain Drain</mark></strong>: The loss of educated and skilled individuals who leave their home country for better opportunities abroad.</li><li><strong><mark class="k">Remittances</mark></strong>: Money sent by migrant workers to their families or communities in their home country.</li></ul>
+</section>
+<section class="chapter" id="ch18"><div class="cn">CHAPTER 18 · PART II</div><div class="ct">Urbanization</div>
+<h2>IV. Urbanization</h2>
+<h4 class="lab">Meaning of Urbanization</h4>
+<ul><li>Urbanization refers to the increasing number or proportion of people living in cities and urban areas.</li><li>It happens when people move from rural communities to cities or when rural communities develop into urban areas.</li><li>Urbanization is often associated with industrialization, economic development, and modernization.</li><li>It changes people's lifestyles, employment patterns, social relationships, and living environments.</li></ul>
+<h3>Causes of Urbanization</h3>
+<ul><li><strong>Employment Opportunities</strong>: Cities offer more jobs in business, manufacturing, government, and services.</li><li><strong>Educational Opportunities</strong>: Universities, colleges, and training institutions are often concentrated in urban areas.</li><li><strong>Healthcare Access</strong>: Cities usually have more hospitals, clinics, and specialized medical services.</li><li><strong>Industrialization</strong>: Factories and businesses attract workers from rural communities.</li><li><strong>Modern Infrastructure</strong>: Better transportation, communication, electricity, and technology attract residents.</li><li><strong>Rural Poverty</strong>: People leave rural communities because of limited income and livelihood opportunities.</li><li><strong>Business Expansion</strong>: Companies establish offices and commercial centers in highly populated areas.</li></ul>
+<h3>Positive Effects of Urbanization</h3>
+<ul><li>Creates employment and business opportunities.</li><li>Encourages economic growth and investment.</li><li>Improves access to education and healthcare.</li><li>Promotes technological development.</li><li>Provides opportunities for cultural interaction.</li><li>Supports the development of transportation and infrastructure.</li></ul>
+<h3>Negative Effects of Urbanization</h3>
+<ul><li>Traffic congestion and transportation problems.</li><li>Overcrowding and housing shortages.</li><li>Growth of informal settlements.</li><li>Increased air, water, and noise pollution.</li><li>Higher cost of living.</li><li>Increased waste generation.</li><li>Greater pressure on water, electricity, and public utilities.</li><li>Possible increase in social inequality and urban poverty.</li></ul>
+<h3>Urbanization in the Philippines</h3>
+<ul><li>Metro Manila is a major center of employment, education, government, and business.</li><li>People from different provinces move to Metro Manila to seek better opportunities.</li><li>Rapid urban growth contributes to traffic congestion, housing shortages, and environmental problems.</li><li>Cities such as <mark class="k">Quezon City, Caloocan, Manila, and Makati</mark> continue to experience demands for improved infrastructure and public services.</li></ul>
+<h3>Sustainable Urbanization</h3>
+<p><mark class="k">Sustainable urbanization</mark> means developing cities in ways that meet the needs of present residents without compromising the needs of future generations.</p>
+<p>Important strategies include:</p>
+<ul><li>Developing affordable and accessible housing.</li><li>Improving public transportation systems.</li><li>Creating parks and green spaces.</li><li>Implementing proper waste management.</li><li>Promoting clean energy and environmental protection.</li><li>Improving drainage and flood-control systems.</li><li>Ensuring inclusive access to education, healthcare, and employment.</li><li>Strengthening urban planning and local governance.</li></ul>
+</section>
+<section class="chapter" id="ch19"><div class="cn">CHAPTER 19 · PART II</div><div class="ct">Relationship Among the Four Concepts</div>
+<h2>V. Relationship Between Global Population, Demographic Transition, Migration, and Urbanization</h2>
+<p>These four concepts are interconnected.</p>
+<ol><li><strong><mark class="k">Global Population</mark></strong>: Determines how many people need food, housing, education, healthcare, and employment.</li><li><strong><mark class="k">Demographic Transition</mark></strong>: Explains how <mark class="k">population growth</mark> changes as countries develop.</li><li><strong>Migration</strong>: Explains why people move from one place to another in search of opportunities or safety.</li><li><strong>Urbanization</strong>: Explains how population movement and economic development contribute to the growth of cities.</li></ol>
+<h4 class="lab">Example: Philippine Situation</h4>
+<ul><li><mark class="k">Population growth</mark> increases the demand for employment and basic services.</li><li>Individuals from provinces migrate to Metro Manila to find better opportunities.</li><li>Migration contributes to the expansion of urban communities.</li><li>Rapid urbanization creates challenges involving transportation, housing, pollution, and public services.</li><li>The government must implement <mark class="k">sustainable development</mark> policies to address these challenges.</li></ul>
+</section>
+<section class="chapter" id="ch20"><div class="cn">CHAPTER 20 · PART II</div><div class="ct">Key Takeaways</div>
+<h2>VI. Key Takeaways for Students</h2>
+<div class="tw"><table class=""><thead><tr><th>Concept</th><th>Main Idea</th></tr></thead><tbody><tr><td><mark class="k">Global Population</mark></td><td>Number of people living worldwide</td></tr><tr><td><mark class="k">Demographic Transition</mark></td><td>Changes in birth and death rates as societies develop</td></tr><tr><td>Migration</td><td>Movement of people from one place to another</td></tr><tr><td>Urbanization</td><td>Growth of cities and urban populations</td></tr></tbody></table></div>
+
+
+</section>
+
+<section class="chapter" id="ch21"><div class="cn">CHAPTER 21 · PART III</div><div class="ct">Introduction: Globalization and COVID-19</div>
+<h2>I. Introduction</h2>
+<p>Globalization is the process of increasing connections and interdependence among countries through trade, technology, communication, transportation, migration, culture, and international cooperation.</p>
+<p>It allows people, businesses, governments, and institutions from different parts of the world to interact and exchange goods, services, information, knowledge, and resources.</p>
+<p>However, the COVID-19 pandemic demonstrated that globalization has both advantages and disadvantages, particularly during a global health emergency.</p>
+<p>When COVID-19 spread across countries, the world experienced an unprecedented disruption. International travel was restricted, businesses temporarily closed, schools shifted to online learning, workers lost employment, and global supply chains were interrupted.</p>
+<p>The pandemic showed that although globalization connects the world, it also allows diseases, economic problems, and other crises to spread rapidly across national borders.</p>
+<div class="box blue"><div class="bico">💡</div><div class="bbd"><p class="btx"><strong>Important concept:</strong> Globalization connects countries, but it also connects their problems. A health crisis that begins in one country can eventually affect the entire world.</p></div></div>
+</section>
+<section class="chapter" id="ch22"><div class="cn">CHAPTER 22 · PART III</div><div class="ct">Understanding COVID-19 as a Global Pandemic</div>
+<h2>II. Understanding COVID-19 as a Global Pandemic</h2>
+<p>COVID-19, or Coronavirus Disease 2019, is an infectious disease caused by the <mark class="k">SARS-CoV-2</mark> virus.</p>
+<p>The <mark class="k">World Health Organization</mark> (WHO) characterized COVID-19 as a pandemic on <mark class="k">March 11, 2020</mark>, because of its worldwide spread.</p>
+<p>Unlike previous health emergencies that affected specific regions, COVID-19 spread across continents and affected almost every aspect of human life.</p>
+<p>The pandemic created several major challenges:</p>
+<ol><li><strong>Public Health Crisis</strong>: Hospitals became overwhelmed, healthcare workers faced enormous pressure, and millions of people became ill.</li><li><strong>Economic Crisis</strong>: Businesses closed, international trade slowed, and millions of workers experienced unemployment or reduced income.</li><li><strong>Educational Disruption</strong>: Schools and universities shifted to distance learning and online education.</li><li><strong>Social Isolation</strong>: Lockdowns and quarantine measures limited physical interactions among families, friends, and communities.</li><li><strong>Political and Governance Challenges</strong>: Governments had to implement emergency policies, manage public resources, and protect public health.</li><li><strong>Technological Transformation</strong>: Online communication, digital transactions, remote work, and e-commerce became more important.</li></ol>
+<p>The pandemic illustrated how interconnected the modern world has become.</p>
+</section>
+<section class="chapter" id="ch23"><div class="cn">CHAPTER 23 · PART III</div><div class="ct">Global Transportation and the Global Economy (Relationships 1–2)</div>
+<h2>III. THE RELATIONSHIP BETWEEN GLOBALIZATION AND THE COVID-19 PANDEMIC</h2>
+<p>To understand the relationship between globalization and the pandemic, we must examine how global connections influenced the spread of the virus and how countries responded to the crisis.</p>
+<h3>1. Global Transportation and International Mobility</h3>
+<p>Globalization has made international travel faster, more accessible, and more convenient.</p>
+<p>Before the pandemic, millions of people traveled internationally for:</p>
+<ul><li>Tourism and leisure.</li><li>Business and employment.</li><li>Education and academic exchanges.</li><li>Family visits and migration.</li><li>International conferences and cultural activities.</li></ul>
+<p>However, the same transportation networks that connect countries also created pathways through which infectious diseases could spread across borders.</p>
+<p>As COVID-19 spread internationally, many governments introduced:</p>
+<ul><li>Travel restrictions.</li><li>Airport screening.</li><li>Mandatory quarantine.</li><li>Border controls.</li><li>Testing requirements.</li></ul>
+<div class="box amber"><div class="bico">💬</div><div class="bbd"><p class="btx"><strong>Key idea:</strong> Global mobility provides economic and social opportunities, but it also creates challenges when infectious diseases emerge.</p></div></div>
+<h3>2. Global Economy and International Trade</h3>
+<p>Globalization has created an economic system in which countries depend on one another for raw materials, manufactured products, food, medicine, technology, and other essential goods.</p>
+<p>For example:</p>
+<ul><li>One country produces electronic components.</li><li>Another country manufactures computers.</li><li>Another country assembles and distributes the finished products.</li><li>Consumers around the world purchase these products.</li></ul>
+<p>This interconnected system is called the <strong><mark class="k">global supply chain</mark></strong>.</p>
+<p>During the pandemic, factory closures, transportation restrictions, labor shortages, and logistical problems disrupted the movement of products.</p>
+<p>Consequently:</p>
+<ul><li>Some medical supplies became difficult to obtain.</li><li>Prices of certain essential products increased.</li><li>Businesses experienced shortages of raw materials.</li><li>International trade and production slowed.</li><li>Small businesses experienced financial difficulties.</li></ul>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Philippine example:</strong> Businesses that depended on imported raw materials and products experienced supply interruptions. Some local enterprises had to adjust their operations, find alternative suppliers, or temporarily suspend business activities.</p></div></div>
+</section>
+<section class="chapter" id="ch24"><div class="cn">CHAPTER 24 · PART III</div><div class="ct">Digital Technology and Global Health Cooperation (Relationships 3–4)</div>
+<h3>3. Globalization and Digital Technology</h3>
+<p>One of the most significant developments during the pandemic was the increased dependence on digital technology.</p>
+<p>Because face-to-face interactions were restricted, individuals and organizations used digital platforms to continue their activities.</p>
+<p>Examples include:</p>
+<ul><li>Zoom and Google Meet for online meetings and classes.</li><li>Google Classroom for educational activities.</li><li>Facebook and Messenger for communication.</li><li>Online banking for financial transactions.</li><li>E-commerce platforms for buying and selling products.</li><li>Digital payment systems for cashless transactions.</li></ul>
+<p>This development demonstrated how globalization and technological advancement allowed societies to remain connected despite physical restrictions.</p>
+<p>However, digitalization also revealed inequalities.</p>
+<p>Not everyone had access to:</p>
+<ul><li>Reliable internet connections.</li><li>Computers, laptops, or smartphones.</li><li>Digital literacy and technical skills.</li><li>Electricity and appropriate learning environments.</li></ul>
+<p>This situation is known as the <strong><mark class="k">digital divide</mark></strong>, which refers to the gap between individuals and communities with access to digital technology and those without it.</p>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Philippine example:</strong> Students from low-income households experienced difficulties participating in online classes because of limited internet access, insufficient gadgets, and financial constraints.</p></div></div>
+<h3>4. Global Health Cooperation and Vaccine Development</h3>
+<p>The pandemic demonstrated the importance of international cooperation in addressing global health problems.</p>
+<p>Countries, universities, pharmaceutical companies, research institutions, and international organizations collaborated in:</p>
+<ul><li>Sharing scientific information.</li><li>Conducting medical research.</li><li>Developing vaccines.</li><li>Improving diagnostic testing.</li><li>Sharing public health guidelines.</li><li>Distributing medical supplies.</li></ul>
+<p>The <mark class="k">World Health Organization</mark> played an important role in coordinating international health responses and providing technical guidance.</p>
+<p>However, the pandemic also revealed inequalities in vaccine distribution.</p>
+<p>Wealthier countries generally had greater purchasing power and earlier access to vaccine supplies, while many lower-income countries experienced delays in obtaining sufficient doses.</p>
+<p>This situation raised important questions about global health equity.</p>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key takeaway:</strong> Health security should not depend entirely on a country's economic resources because infectious diseases do not recognize national borders.</p></div></div>
+</section>
+<section class="chapter" id="ch25"><div class="cn">CHAPTER 25 · PART III</div><div class="ct">Employment, Education, and Culture (Relationships 5–7)</div>
+<h3>5. Globalization and Employment</h3>
+<p>The pandemic significantly affected employment around the world.</p>
+<p>Many businesses experienced reduced income or temporary closure because of lockdowns and restrictions.</p>
+<p>Workers in industries such as tourism, hospitality, transportation, retail, and entertainment were particularly affected.</p>
+<p>Some workers experienced:</p>
+<ul><li>Unemployment.</li><li>Reduced working hours.</li><li>Reduced salaries.</li><li>Temporary suspension of employment.</li><li>Changes in working arrangements.</li></ul>
+<p>At the same time, certain industries expanded, including:</p>
+<ul><li>Online retail.</li><li>Digital services.</li><li>Food delivery.</li><li>Information technology.</li><li>Online education.</li><li>Healthcare services.</li></ul>
+<p>This showed that globalization can create economic opportunities, but it can also expose workers to economic disruptions occurring in other countries.</p>
+<h3>6. Globalization and Education</h3>
+<p>Education was one of the sectors significantly affected by the pandemic.</p>
+<p>Schools and universities temporarily suspended traditional face-to-face classes to reduce the risk of infection.</p>
+<p>Educational institutions adopted alternative learning arrangements, including:</p>
+<ul><li>Online distance learning.</li><li>Modular learning.</li><li>Blended learning.</li><li>Recorded lectures.</li><li>Virtual classrooms.</li></ul>
+<p>Technology enabled teachers and students to continue communicating across geographical boundaries.</p>
+<p>However, the transition also created challenges, particularly for students who lacked gadgets, internet access, and adequate learning environments.</p>
+<p>The experience highlighted the importance of accessible, inclusive, and technology-supported education.</p>
+<h3>7. Globalization, Culture, and Human Relationships</h3>
+<p>Globalization influences not only economic activities but also cultural practices, communication, and social relationships.</p>
+<p>During the pandemic:</p>
+<ul><li>Families communicated through video calls.</li><li>Religious services were conducted online.</li><li>International entertainment became more accessible through <mark class="k">streaming platforms</mark>.</li><li>People shared experiences and information through <mark class="k">social media</mark>.</li><li>Online communities provided emotional and social support.</li></ul>
+<p>However, <mark class="k">misinformation</mark> and fake news also spread rapidly through digital platforms.</p>
+<p>This demonstrated that globalization can facilitate the exchange of useful information while also increasing the circulation of misleading or harmful content.</p>
+</section>
+<section class="chapter" id="ch26"><div class="cn">CHAPTER 26 · PART III</div><div class="ct">Positive and Negative Effects of Globalization During the Pandemic</div>
+<h2>IV. POSITIVE AND NEGATIVE EFFECTS OF GLOBALIZATION DURING THE PANDEMIC</h2>
+<p>Globalization played two different roles during the COVID-19 pandemic. It helped countries respond to the crisis through international cooperation and technological advancement, but it also exposed the weaknesses of an interconnected world.</p>
+<h3>A. Positive Effects</h3>
+<h4 class="lab">1. Faster Exchange of Information</h4>
+<p>Countries and scientists shared research findings, medical information, and public health recommendations to understand and respond to COVID-19.</p>
+<h4 class="lab">2. International Cooperation</h4>
+<p>Governments and international organizations worked together to address the health crisis through research, medical assistance, and humanitarian support.</p>
+<h4 class="lab">3. Technological Advancement</h4>
+<p>The pandemic accelerated the adoption of digital platforms, online education, remote work, and electronic transactions.</p>
+<h4 class="lab">4. Growth of E-Commerce</h4>
+<p>Consumers increasingly purchased food, groceries, medicines, and other products through online platforms.</p>
+<h4 class="lab">5. Expansion of Remote Employment</h4>
+<p>Companies discovered that some employees could perform their responsibilities through work-from-home arrangements.</p>
+<h4 class="lab">6. Greater Awareness of Global Health</h4>
+<p>The pandemic emphasized that public health is not simply a national concern. It is a shared global responsibility.</p>
+<h3>B. Negative Effects</h3>
+<h4 class="lab">1. Rapid International Spread of Disease</h4>
+<p>International mobility and interconnected transportation systems contributed to the geographical spread of COVID-19.</p>
+<h4 class="lab">2. Economic Disruption</h4>
+<p>Lockdowns, business closures, and interruptions in international trade affected national economies.</p>
+<h4 class="lab">3. Global Inequality</h4>
+<p>Countries with fewer financial and healthcare resources experienced greater difficulties responding to the crisis.</p>
+<h4 class="lab">4. Unemployment and Poverty</h4>
+<p>Millions of workers experienced income losses, job displacement, and financial insecurity.</p>
+<h4 class="lab">5. Digital Inequality</h4>
+<p>Students and employees without reliable internet access and appropriate devices struggled to participate in online activities.</p>
+<h4 class="lab">6. Misinformation and Disinformation</h4>
+<p>False information about COVID-19, vaccines, and health practices circulated through <mark class="k">social media</mark> and other communication platforms.</p>
+<h4 class="lab">7. Psychological and Social Problems</h4>
+<p>Isolation, uncertainty, unemployment, and fear of infection affected people's emotional and social well-being.</p>
+<h3>Comparison of Globalization Before and During the Pandemic</h3>
+<div class="tw"><table class=""><thead><tr><th>Before the pandemic</th><th>During the pandemic</th></tr></thead><tbody><tr><td>Frequent international travel</td><td>Travel restrictions and border controls</td></tr><tr><td>Face-to-face education</td><td>Online and modular learning</td></tr><tr><td>Traditional office work</td><td>Remote and hybrid work</td></tr><tr><td>Physical shopping</td><td>Increased online shopping</td></tr><tr><td>International business expansion</td><td>Supply chain disruptions</td></tr><tr><td>Physical social gatherings</td><td>Virtual communication</td></tr><tr><td>Regular economic activities</td><td>Lockdowns and business restrictions</td></tr></tbody></table></div>
+</section>
+<section class="chapter" id="ch27"><div class="cn">CHAPTER 27 · PART III</div><div class="ct">The Philippines and Globalization During COVID-19</div>
+<h2>V. THE PHILIPPINES AND GLOBALIZATION DURING COVID-19</h2>
+<p>The Philippines experienced significant challenges during the COVID-19 pandemic because of its participation in the global economy and its dependence on international trade, overseas employment, tourism, and international mobility.</p>
+<p>As an archipelagic country with strong international connections, the Philippines was affected by the interruption of transportation, economic activities, and global supply chains.</p>
+<h3>1. Community Quarantine and Mobility Restrictions</h3>
+<p>The Philippine government implemented <mark class="k">community quarantine</mark> measures to reduce the transmission of COVID-19.</p>
+<p>These included restrictions on:</p>
+<ul><li>Domestic and international travel.</li><li>Public transportation.</li><li>Business operations.</li><li>Face-to-face classes.</li><li>Mass gatherings and social activities.</li></ul>
+<p>These measures affected people's daily lives, employment, and economic activities.</p>
+<h3>2. Impact on Overseas Filipino Workers (OFWs)</h3>
+<p>The pandemic affected many Overseas Filipino Workers because several countries experienced economic disruptions and employment suspensions.</p>
+<p>Some OFWs:</p>
+<ul><li>Lost their jobs abroad.</li><li>Experienced salary reductions.</li><li>Were unable to return home immediately.</li><li>Required government assistance and repatriation.</li><li>Experienced uncertainty regarding overseas employment.</li></ul>
+<p>This situation demonstrated how the Philippine economy and Filipino families are connected to international labor markets.</p>
+<h3>3. Impact on Philippine Businesses</h3>
+<p>Small and medium-sized enterprises experienced significant challenges during the pandemic.</p>
+<p>Restaurants, hotels, transportation businesses, retail establishments, and tourism-related enterprises were affected by reduced customer demand and mobility restrictions.</p>
+<p>However, many businesses adapted by introducing:</p>
+<ul><li>Online selling.</li><li>Food delivery services.</li><li>Cashless transactions.</li><li><mark class="k">Social media</mark> marketing.</li><li>Digital payment systems.</li></ul>
+<h3>4. Distance Learning in the Philippines</h3>
+<p>The Department of Education adopted the <mark class="k">Basic Education Learning Continuity Plan</mark> to provide alternative learning arrangements during the pandemic.</p>
+<p>Students experienced different learning modalities, including modular distance learning, online distance learning, television and radio-based instruction, and blended learning.</p>
+<p>For many Filipino families, the pandemic highlighted the importance of internet access, affordable gadgets, parental support, and accessible educational resources.</p>
+<h3>5. Bayanihan and Community Cooperation</h3>
+<p>Despite the challenges, Filipino communities demonstrated cooperation and solidarity.</p>
+<p>Examples included:</p>
+<ul><li>Community pantries.</li><li>Donation drives.</li><li>Volunteer activities.</li><li>Food distribution.</li><li>Assistance to vulnerable families.</li><li>Support for healthcare workers.</li></ul>
+<p>These activities demonstrated that globalization does not eliminate the importance of local communities. Global cooperation and local solidarity can work together during a crisis.</p>
+<h3>6. Legal and Institutional Responses in the Philippines</h3>
+<p>The following laws and government initiatives are relevant to understanding the Philippine response:</p>
+<div class="tw"><table class=""><thead><tr><th>Legal basis / Initiative</th><th>Relevance</th></tr></thead><tbody><tr><td><mark class="k">RA 11469</mark>: <mark class="k">Bayanihan to Heal as One Act</mark> (2020)</td><td>Provided emergency powers and mechanisms for responding to the COVID-19 crisis.</td></tr><tr><td><mark class="k">RA 11519</mark>: Extension of the <mark class="k">Bayanihan to Recover as One Act</mark> (2020)</td><td>Extended the availability of certain emergency authorities under the <mark class="k">Bayanihan</mark> framework.</td></tr><tr><td><mark class="k">RA 11525</mark>: <mark class="k">COVID-19 Vaccination Program Act of 2021</mark></td><td>Established the framework for the country's COVID-19 vaccination program.</td></tr><tr><td><mark class="k">RA 10173</mark>: <mark class="k">Data Privacy Act of 2012</mark></td><td>Provided protection for personal information, including in digital and health-related information processing.</td></tr></tbody></table></div>
+<p>These legal measures illustrate how governments used national policies and institutions to address problems arising from a global health emergency.</p>
+</section>
+<section class="chapter" id="ch28"><div class="cn">CHAPTER 28 · PART III</div><div class="ct">Globalization and the North–South Divide</div>
+<h2>VI. GLOBALIZATION AND THE NORTH–SOUTH DIVIDE DURING THE PANDEMIC</h2>
+<p>An important concept in understanding globalization amidst COVID-19 is the <mark class="k">North–South Divide</mark>.</p>
+<p>The <mark class="k">North–South Divide</mark> refers to the broad economic and developmental differences between wealthier, more industrialized countries and many developing countries.</p>
+<p>During the pandemic, these inequalities became more visible.</p>
+<p><strong>Developed economies generally had greater financial resources and healthcare capacity</strong>, allowing them to invest in medical research, healthcare facilities, vaccine procurement, and economic assistance.</p>
+<p>Meanwhile, many developing countries faced challenges such as:</p>
+<ul><li>Limited healthcare infrastructure.</li><li>Shortages of medical supplies.</li><li>Financial constraints.</li><li>Higher levels of informal employment.</li><li>Limited access to vaccines during the early stages of distribution.</li><li>Greater vulnerability among low-income households.</li></ul>
+<h3>Example: Vaccine Inequality</h3>
+<p>Imagine two countries experiencing the same pandemic.</p>
+<p>Country A has sufficient financial resources to purchase vaccines, establish modern hospitals, and provide financial assistance to affected workers.</p>
+<p>Country B has limited resources, inadequate healthcare facilities, and difficulty purchasing sufficient vaccines.</p>
+<p>Although both countries face the same health threat, their ability to respond is different.</p>
+<p>This situation illustrates that globalization does not automatically produce equality among nations.</p>
+<div class="box green"><div class="bico">🔑</div><div class="bbd"><p class="btx"><strong>Key takeaway:</strong> Global cooperation must include fairness and equitable access to healthcare, technology, and essential resources.</p></div></div>
+</section>
+<section class="chapter" id="ch29"><div class="cn">CHAPTER 29 · PART III</div><div class="ct">Lessons Learned from Globalization Amidst the Pandemic</div>
+<h2>VII. LESSONS LEARNED FROM GLOBALIZATION AMIDST THE PANDEMIC</h2>
+<p>The COVID-19 pandemic provided important lessons about how countries and societies should prepare for future global crises.</p>
+<h3>1. Global Problems Require Global Solutions</h3>
+<p>No country can completely isolate itself from problems that affect the international community.</p>
+<p>International cooperation is necessary to address infectious diseases, climate change, economic instability, and other global challenges.</p>
+<h3>2. Healthcare Is a Global Priority</h3>
+<p>Countries must invest in hospitals, healthcare professionals, medical research, public health programs, and emergency preparedness.</p>
+<h3>3. Technology Is Essential in Modern Society</h3>
+<p>Digital technology is no longer merely a convenience. It has become an important tool for education, business, communication, governance, and economic development.</p>
+<h3>4. Economic Dependence Can Create Vulnerabilities</h3>
+<p>Countries should strengthen local industries and develop alternative sources of essential products to reduce excessive dependence on international suppliers.</p>
+<h3>5. Equality and Social Protection Matter</h3>
+<p>Governments must consider vulnerable sectors, particularly low-income families, informal workers, persons with disabilities, and communities with limited access to healthcare and technology.</p>
+<h3>6. Misinformation Must Be Addressed</h3>
+<p>People must develop media and information literacy to distinguish reliable information from false claims.</p>
+<h3>7. Individual Responsibility Is Important</h3>
+<p>Every person has a responsibility to contribute to public health by following evidence-based health guidance, respecting others, and avoiding the spread of <mark class="k">misinformation</mark>.</p>
+</section>
+<section class="chapter" id="ch30"><div class="cn">CHAPTER 30 · PART III</div><div class="ct">The Future of Globalization After the Pandemic</div>
+<h2>VIII. THE FUTURE OF GLOBALIZATION AFTER THE PANDEMIC</h2>
+<p>The pandemic did not end globalization. Instead, it changed how countries, businesses, governments, and individuals participate in the global community.</p>
+<p>Several developments became more important:</p>
+<ol><li><strong><mark class="k">Digital Globalization</mark></strong>: Greater reliance on digital communication, online services, and international digital transactions.</li><li><strong><mark class="k">Resilient Global Supply Chains</mark></strong>: Countries and businesses are reconsidering how to maintain access to essential products during emergencies.</li><li><strong><mark class="k">Global Health Security</mark></strong>: International cooperation in disease surveillance, research, and emergency preparedness.</li><li><strong><mark class="k">Sustainable Development</mark></strong>: Greater attention to environmental protection, public health, and economic sustainability.</li><li><strong><mark class="k">Inclusive Globalization</mark></strong>: Promoting fairer access to technology, education, healthcare, and economic opportunities.</li></ol>
+<p>The pandemic demonstrated that the future of globalization should not focus exclusively on economic growth. It should also consider human welfare, equality, environmental sustainability, and collective security.</p>
+</section>
+<section class="chapter" id="ch31"><div class="cn">CHAPTER 31 · PART III</div><div class="ct">Generalization and Key Takeaways</div>
+<h2>IX. GENERALIZATION AND KEY TAKEAWAYS</h2>
+<p>Globalization amidst the deadly pandemic teaches us that the world has become increasingly interconnected. What happens in one country can create consequences for other countries, regardless of geographical distance.</p>
+<p>The COVID-19 pandemic demonstrated both the advantages and disadvantages of globalization.</p>
+<p>On one hand, international cooperation, technological advancement, scientific research, and information exchange helped societies respond to the crisis.</p>
+<p>On the other hand, international mobility, economic dependence, unequal healthcare resources, and digital inequality exposed the vulnerabilities of an interconnected world.</p>
+<p>Therefore, globalization should not only be measured by the movement of goods, services, money, and people. It should also be measured by how effectively countries cooperate to protect human lives and promote inclusive development.</p>
+<h3>Central message:</h3>
+<div class="box blue"><div class="bico">❝</div><div class="bbd"><p class="btx">"The COVID-19 pandemic reminded the world that we may live in different countries, speak different languages, and have different cultures, but when a global crisis occurs, humanity shares one common responsibility: to protect one another."</p></div></div>
+<div class="box blue"><div class="bico">❝</div><div class="bbd"><p class="btx">"The pandemic taught us that no country is too powerful to be affected by a global crisis, and no country is too small to contribute to solving one. Globalization connects us economically, socially, politically, and technologically. But more importantly, it reminds us that our survival and development are interconnected. The real challenge is not whether we should participate in globalization, but how we can make it fairer, safer, and more beneficial to everyone."</p></div></div>
+</section>
+<section class="chapter" id="ch32"><div class="cn">CHAPTER 32</div><div class="ct">Key Terms Quick Reference</div>
+<p class="ci">Quick reference for every key term. The last column shows the chapter.</p><h2>Part I: Weeks 12–13</h2><div class="tw"><table class=""><thead><tr><th>Term</th><th>Meaning</th><th>Keywords to remember</th><th>Chapter</th></tr></thead><tbody><tr><td>Media platforms</td><td>Channels or services used to create, share, and receive information. Allow people to communicate and exchange ideas. Provide access to news, entertainment, education, and business opportunities. Connect individuals regardless of geographical location.</td><td class="hk"><mark class="k">channels to create, share, receive information</mark></td><td>01</td></tr><tr><td>Globalization</td><td>Increasing connections among countries and people. Allows products, services, information, and ideas to cross borders. Promotes international communication and cooperation. Influences culture, education, business, politics, and society.</td><td class="hk"><mark class="k">increasing connections</mark></td><td>02</td></tr><tr><td><mark class="k">Misinformation</mark></td><td>False or inaccurate information shared regardless of intent to deceive.</td><td class="hk"><mark class="k">false, NO intent to deceive</mark></td><td>06</td></tr><tr><td><mark class="k">Disinformation</mark></td><td>False or misleading information deliberately created or spread to deceive people.</td><td class="hk"><mark class="k">false, DELIBERATE intent to deceive</mark></td><td>06</td></tr><tr><td><mark class="k">Cultural globalization</mark></td><td>The spread and exchange of cultural ideas and practices. Encourages people to learn about different cultures.</td><td class="hk"><mark class="k">spread and exchange of culture</mark></td><td>07</td></tr><tr><td><mark class="k">Cultural homogenization</mark></td><td>The increasing similarity of cultures, sometimes reducing the visibility of local traditions.</td><td class="hk"><mark class="k">cultures become similar</mark></td><td>07</td></tr><tr><td><mark class="k">Digital divide</mark></td><td>Refers to unequal access to digital technology. Some people have reliable internet and modern devices. Others have limited connectivity or no suitable devices. Differences in digital skills also affect access to opportunities.</td><td class="hk"><mark class="k">unequal access to digital technology</mark></td><td>08</td></tr><tr><td>The <mark class="k">global village</mark></td><td>Associated with <mark class="k">Marshall McLuhan</mark>. Communication technologies make the world seem smaller. People can learn about events happening far away. Information travels rapidly across national borders. People can communicate in real time. International communities can develop online.</td><td class="hk"><mark class="k">Marshall McLuhan, world seems smaller</mark></td><td>09</td></tr><tr><td><mark class="k">Media convergence</mark></td><td>The integration of different forms of media through digital technology.</td><td class="hk"><mark class="k">different media combined through digital technology</mark></td><td>09</td></tr><tr><td><mark class="k">Digital citizenship</mark></td><td>The responsible, ethical, safe, and respectful use of digital technology.</td><td class="hk"><mark class="k">responsible, ethical, safe, respectful</mark></td><td>10</td></tr></tbody></table></div><h2>Part II: Week 14</h2><div class="tw"><table class=""><thead><tr><th>Term</th><th>Meaning</th><th>Keywords to remember</th><th>Chapter</th></tr></thead><tbody><tr><td><mark class="k">Global population</mark></td><td>Refers to the total number of people living in the world at a particular time. Examines how the human population increases, decreases, and distributes itself across different countries and regions.</td><td class="hk"><mark class="k">total people in the world</mark></td><td>15</td></tr><tr><td><mark class="k">Birth Rate (Natality)</mark></td><td>The number of live births in a population within a specific period.</td><td class="hk"><mark class="k">live births</mark></td><td>15</td></tr><tr><td><mark class="k">Death Rate (Mortality)</mark></td><td>The number of deaths in a population within a specific period.</td><td class="hk"><mark class="k">deaths</mark></td><td>15</td></tr><tr><td><mark class="k">Fertility Rate</mark></td><td>The average number of children a woman is expected to have during her reproductive years.</td><td class="hk"><mark class="k">children per woman</mark></td><td>15</td></tr><tr><td><mark class="k">Life Expectancy</mark></td><td>The average number of years a person is expected to live.</td><td class="hk"><mark class="k">average years of life</mark></td><td>15</td></tr><tr><td><mark class="k">Population Density</mark></td><td>The number of people living in a specific area.</td><td class="hk"><mark class="k">people per area</mark></td><td>15</td></tr><tr><td><mark class="k">Population Distribution</mark></td><td>How people are spread across different geographical locations.</td><td class="hk"><mark class="k">spread across locations</mark></td><td>15</td></tr><tr><td><mark class="k">Population Growth</mark></td><td>The increase in the number of people living in a particular area over time.</td><td class="hk"><mark class="k">increase over time</mark></td><td>15</td></tr><tr><td><mark class="k">Demographic transition</mark></td><td>Refers to the process of population change as a country develops economically and socially. Explains how birth rates and death rates change as societies move from less developed to more industrialized conditions.</td><td class="hk"><mark class="k">birth and death rates change as a country develops</mark></td><td>16</td></tr><tr><td>Migration</td><td>Refers to the movement of people from one geographical location to another, either temporarily or permanently.</td><td class="hk"><mark class="k">movement of people</mark></td><td>17</td></tr><tr><td><mark class="k">Immigrant</mark></td><td>A person who enters another country to live there.</td><td class="hk"><mark class="k">enters a country (in)</mark></td><td>17</td></tr><tr><td><mark class="k">Emigrant</mark></td><td>A person who leaves their country to settle elsewhere.</td><td class="hk"><mark class="k">leaves a country (out)</mark></td><td>17</td></tr><tr><td><mark class="k">Refugee</mark></td><td>A person who has fled their country because of persecution, conflict, or serious threats and meets the applicable legal definition.</td><td class="hk"><mark class="k">flees persecution or conflict</mark></td><td>17</td></tr><tr><td><mark class="k">Brain Drain</mark></td><td>The loss of educated and skilled individuals who leave their home country for better opportunities abroad.</td><td class="hk"><mark class="k">skilled people leave</mark></td><td>17</td></tr><tr><td><mark class="k">Remittances</mark></td><td>Money sent by migrant workers to their families or communities in their home country.</td><td class="hk"><mark class="k">money sent home</mark></td><td>17</td></tr><tr><td>Urbanization</td><td>Refers to the increasing number or proportion of people living in cities and urban areas.</td><td class="hk"><mark class="k">more people in cities</mark></td><td>18</td></tr><tr><td><mark class="k">Sustainable urbanization</mark></td><td>Developing cities in ways that meet the needs of present residents without compromising the needs of future generations.</td><td class="hk"><mark class="k">meets present needs without harming future generations</mark></td><td>18</td></tr></tbody></table></div><h2>Part III: Weeks 16–17</h2><div class="tw"><table class=""><thead><tr><th>Term</th><th>Meaning</th><th>Keywords to remember</th><th>Chapter</th></tr></thead><tbody><tr><td>Globalization</td><td>The process of increasing connections and interdependence among countries through trade, technology, communication, transportation, migration, culture, and international cooperation. It allows people, businesses, governments, and institutions from different parts of the world to interact and exchange goods, services, information, knowledge, and resources.</td><td class="hk"><mark class="k">connections and interdependence</mark></td><td>21</td></tr><tr><td>COVID-19</td><td>Coronavirus Disease 2019, an infectious disease caused by the <mark class="k">SARS-CoV-2</mark> virus.</td><td class="hk"><mark class="k">Coronavirus Disease 2019, SARS-CoV-2</mark></td><td>22</td></tr><tr><td><mark class="k">Global supply chain</mark></td><td>The interconnected system in which, for example, one country produces electronic components, another manufactures computers, another assembles and distributes the finished products, and consumers around the world purchase them.</td><td class="hk"><mark class="k">countries linked from production to consumer</mark></td><td>23</td></tr><tr><td><mark class="k">Digital divide</mark></td><td>The gap between individuals and communities with access to digital technology and those without it.</td><td class="hk"><mark class="k">gap: with vs. without digital access</mark></td><td>24</td></tr><tr><td><mark class="k">North–South Divide</mark></td><td>The broad economic and developmental differences between wealthier, more industrialized countries and many developing countries.</td><td class="hk"><mark class="k">wealthy vs. developing countries</mark></td><td>28</td></tr><tr><td><mark class="k">Digital Globalization</mark></td><td>Greater reliance on digital communication, online services, and international digital transactions.</td><td class="hk"><mark class="k">digital communication and transactions</mark></td><td>30</td></tr><tr><td><mark class="k">Resilient Global Supply Chains</mark></td><td>Countries and businesses are reconsidering how to maintain access to essential products during emergencies.</td><td class="hk"><mark class="k">access to essentials in emergencies</mark></td><td>30</td></tr><tr><td><mark class="k">Global Health Security</mark></td><td>International cooperation in disease surveillance, research, and emergency preparedness.</td><td class="hk"><mark class="k">disease surveillance, research, preparedness</mark></td><td>30</td></tr><tr><td><mark class="k">Sustainable Development</mark></td><td>Greater attention to environmental protection, public health, and economic sustainability.</td><td class="hk"><mark class="k">environment, health, economy</mark></td><td>30</td></tr><tr><td><mark class="k">Inclusive Globalization</mark></td><td>Promoting fairer access to technology, education, healthcare, and economic opportunities.</td><td class="hk"><mark class="k">fair access</mark></td><td>30</td></tr></tbody></table></div></section>
+<div class="footer"><p>QCU Academic OS · 2026 · Compiled by <strong>KianoRoku18Ino</strong> · github.com/KianoRoku18Ino</p></div>
+</main>
+<script>
+// highlight the chapter currently in view in the sidebar
+const links=[...document.querySelectorAll('.nvi a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('act'));const a=map.get(e.target.id);if(a)a.classList.add('act');}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section.chapter').forEach(s=>io.observe(s));
+</script>
+</body></html>
