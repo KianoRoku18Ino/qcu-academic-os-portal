@@ -249,13 +249,6 @@
                   "label": "Midterm Quiz Mockup",
                   "order": 1002,
                   "html": "assets/guides/year-1/sem-1/socsci3/midterm-quiz-mockup.html"
-                },
-                {
-                  "id": "week12-17-reviewer",
-                  "kind": "special",
-                  "label": "Week12-17 Reviewer",
-                  "order": 1003,
-                  "html": "assets/guides/year-1/sem-1/socsci3/week12-17-reviewer.html"
                 }
               ]
             },
