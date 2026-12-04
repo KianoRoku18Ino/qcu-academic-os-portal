@@ -141,6 +141,13 @@
                   "label": "Midterm Mockup Exam",
                   "order": 1002,
                   "html": "assets/guides/year-1/sem-1/hum2/midterm-mockup-exam.html"
+                },
+                {
+                  "id": "final-term-reviewer",
+                  "kind": "special",
+                  "label": "Final Term Reviewer",
+                  "order": 1003,
+                  "html": "assets/guides/year-1/sem-1/hum2/final-term-reviewer.html"
                 }
               ]
             },
