@@ -148,6 +148,13 @@
                   "label": "Final Term Reviewer",
                   "order": 1003,
                   "html": "assets/guides/year-1/sem-1/hum2/final-term-reviewer.html"
+                },
+                {
+                  "id": "final-term-mockup-quiz",
+                  "kind": "special",
+                  "label": "Final Term Mockup Quiz",
+                  "order": 1004,
+                  "html": "assets/guides/year-1/sem-1/hum2/final-term-mockup-quiz.html"
                 }
               ]
             },
